@@ -79,6 +79,7 @@ main{padding:26px 30px 60px;max-width:1160px}
 .sec .hd{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:14px}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .pcard{background:var(--card);border:1px solid var(--hair);border-radius:16px;overflow:hidden;text-align:left;transition:box-shadow .18s,transform .18s,border-color .18s}
+.pcard.rec{border-color:var(--teal);box-shadow:0 0 0 3px rgba(0,200,239,.14)}
 .pcard:hover{box-shadow:0 8px 24px rgba(16,24,32,.10);transform:translateY(-2px);border-color:#cfd6dc}
 .pcard.sel{border-color:var(--teal);box-shadow:0 0 0 3px rgba(0,200,239,.2)}
 .trio{display:grid;grid-template-columns:1fr 1fr .78fr;gap:2px;height:150px;background:#fff}
@@ -278,8 +279,8 @@ const A='assets/';
 const SHOTS=[
  {id:1,img:'clip-01-sunset.jpg',t:'海边露台',d:'原声保留 · 3.2s'},
  {id:2,img:'clip-02-street.jpg',t:'白色小巷',d:'去掉 2 段停顿 · 4.0s'},
- {id:3,img:'clip-03-cafe.jpg',t:'窗边咖啡',d:'加字幕 · 3.4s'},
- {id:4,img:'clip-04-ocean.jpg',t:'海浪礁石',d:'配乐起 · 4.4s'},
+ {id:3,img:'clip-03-cafe.jpg',t:'窗边咖啡',d:'加字幕 · 5.4s'},
+ {id:4,img:'clip-04-ocean.jpg',t:'海浪礁石',d:'配乐起 · 5.4s'},
 ];
 const OPS=[
  {id:'trim',n:'去停顿',d:'删掉 2 段无声停顿，共 2 秒',cost:0,dep:[]},
@@ -309,18 +310,17 @@ const insp=()=>{const g=S.goal;if(g==2||g==4)return INSP_SCHOOL;if(g==3||g==5||g
 const ROLES=['個人使用者','學生','全職社群媒體創作者','專業影片編輯或平面設計師','影片或照片編輯老師','小企業主','創意工作者','創意代理商工作者'];
 const GOALS=['供個人使用','重建社群媒體熱門話題','學校專案','處理影片專案','增加我的社群粉絲','品牌知名度','產品推廣','其他'];
 const TYPES=['關注熱門話題','梗圖','關於音樂','關於家人朋友和親人','慶祝','日常生活影片','粉絲製作','用自拍製作'];
-const FIRST=r=>r==null?0:([1,4].includes(r)?1:[3,5,7].includes(r)?2:0);
-const order=()=>{const f=FIRST(S.role);return [f,...[0,1,2].filter(i=>i!==f)]};
+const cardOrder=()=>{const g=S.goal;if(g===2||g===1)return [1,0,2];return [0,1,2]};
+const recommendCard=()=>{const g=S.goal;if(g===2||g===1)return 1;if([4,5,6].includes(g))return 0;return -1};
 const DEFS={
+ 1:{t:'15s 竖版 Reels',dur:15,ratio:'9:16',cap:0,tag:'社群話題'},
  2:{t:'30s 校园短片',dur:30,ratio:'16:9',cap:1,tag:'學校專案'},
- 4:{t:'30s 校园短片',dur:30,ratio:'16:9',cap:1,tag:'學校專案'},
- 3:{t:'15s 竖版 Reels',dur:15,ratio:'9:16',cap:0,tag:'社群創作'},
- 5:{t:'15s 竖版 Reels',dur:15,ratio:'9:16',cap:0,tag:'增加粉絲'},
- 6:{t:'15s 竖版 Reels',dur:15,ratio:'9:16',cap:0,tag:'品牌曝光'},
- 7:{t:'15s 竖版 Reels',dur:15,ratio:'9:16',cap:0,tag:'產品推廣'},
+ 4:{t:'15s 竖版 Reels',dur:15,ratio:'9:16',cap:0,tag:'增加粉絲'},
+ 5:{t:'15s 竖版 Reels',dur:15,ratio:'9:16',cap:0,tag:'品牌曝光'},
+ 6:{t:'15s 竖版 Reels',dur:15,ratio:'9:16',cap:0,tag:'產品推廣'},
 };
 const def=()=>S.goal!=null?DEFS[S.goal]:null;
-function applyDef(){const d=def();if(!d)return;S.target=d.dur;if(d.cap){S.ops.cap=1;S.ops.trim=1}else{S.ops.cap=0;if(S.ops.trim){} }}
+function applyDef(){const d=def();if(!d)return;S.target=d.dur;if(d.cap){S.ops.cap=1;S.ops.trim=1}else{S.ops.cap=0}S.ops.ratio=d.ratio==='9:16'?1:0;if(!S.ops.ratio)S.ops.cover=0;}
 const defLine=()=>{const d=def();if(!d)return '';const r=S.types.map(t=>TYPES[t]).join('、')||'未选类型';
  return `按你的问卷：${ROLES[S.role]||''} · ${r} → 默认 ${d.dur}s · ${d.ratio}${d.cap?' · 加字幕':''}`};
 let S={view:'survey',onboarded:false,sv:1,role:null,goal:null,types:[],skipped0:false,clips:0,upl:[0,0,0,0],draft:'',path:null,ops:{trim:1,cap:1,music:1,ratio:1,cover:1},fix:null,target:20,have:20,
@@ -329,8 +329,9 @@ let S={view:'survey',onboarded:false,sv:1,role:null,goal:null,types:[],skipped0:
 const $=s=>document.querySelector(s);
 const on=id=>S.ops[id]?'on':'';
 const activeOps=()=>OPS.filter(o=>S.ops[o.id]);
-const cost=()=>activeOps().reduce((a,o)=>a+o.cost,0)+(S.fix==='gen'?4:0);
-const dur=()=>{let d=S.clips?S.have:20;if(S.ops.trim)d-=2;if(S.fix==='short')d=d;if(S.fix==='extend'||S.fix==='gen')d=S.target;return d};
+const cost=()=>activeOps().reduce((a,o)=>a+o.cost,0)+(S.fix==='gen'?gap():0);
+const dur=()=>{let d=S.clips?S.have:20;if(S.ops.trim)d-=2;if(S.fix==='extend'||S.fix==='gen')d=S.target;else d=Math.min(d,S.target);return d};
+const gap=()=>Math.max(0,S.target-(S.ops.trim?S.have-2:S.have));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ic=d=>`<svg viewBox="0 0 24 24">${d}</svg>`;
 const I={
@@ -393,13 +394,13 @@ function home(){
  </div>
 
  <section class="sec"><div class="hd"><h2>从你手上有的东西开始</h2><small>卡片里是示例效果，不是你的文件</small></div>
-  <div class="cards">${PATHS.map((p,i)=>`<button class="pcard ${S.path===i?'sel':''}" data-do="path:${i}">
+  <div class="cards">${cardOrder().map(i=>{const p=PATHS[i];const rec=i===recommendCard();return `<button class="pcard ${S.path===i?'sel':''} ${rec?'rec':''}" data-do="path:${i}">${rec?'<span class="newtag">为你推荐</span>':''}
    <div class="trio"><div><img src="${A+p.img[0]}" alt="${p.t} 原素材"><span class="tag">示例 · 原素材</span></div>
    <div class="mid"><img src="${A+p.img[1]}" alt="处理中"><span class="tag">处理后</span></div>
    <div><img src="${A+p.img[2]}" alt="成片"><span class="tag">成片</span></div></div>
    <div class="bd"><h3>${p.t}</h3><p class="sm">${p.h}</p>
    <div class="meta">${p.m.map(m=>`<span>${m}</span>`).join('')}</div>
-   <div class="go">${p.btn} →</div></div></button>`).join('')}</div>
+   <div class="go">${p.btn} →</div></div></button>`}).join('')}</div>
  </section>
 
  <section class="sec"><div class="hd"><h2>熱門功能</h2><small>查看全部 ›</small></div>
@@ -420,7 +421,6 @@ function survey(){
  const st=S.sv, Q=[[ROLES,'請問您的角色是？','单选'],[GOALS,'您想做什麼？','单选'],[TYPES,'您使用 CapCut 創作哪些類型的影片呢？','可多选']][st-1];
  const sel=i=>st==1?S.role===i:st==2?S.goal===i:S.types.includes(i);
  const can=st==1?S.role!=null:st==2?S.goal!=null:S.types.length>0;
- const f=PATHS[FIRST(S.role)];
  return `<div class="sv"><div class="svc">
   ${S.onboarded?'':'<button class="skip" data-do="svskip">跳過</button>'}
   ${S.onboarded?'<div class="prog"><span>修改偏好</span></div>':`<div class="prog"><span>${st}/3</span><i><b style="width:${st/3*100}%"></b></i></div>`}
@@ -522,7 +522,7 @@ function plan(){
   <span class="sm">目標 ${S.target}s · 素材原長 ${S.have}s · 去停頓後 ${S.have-2}s · 預計成片 ${d}s · 約 ${c} 積分</span></div>
  ${defbadge()}
  <div class="grid2"><div>
-  <div class="panel"><h3>分鏡順序</h3><p class="sm" style="margin:4px 0 12px">Agent 建議的 20 秒順序，每格可單獨換掉</p>
+  <div class="panel"><h3>分鏡順序</h3><p class="sm" style="margin:4px 0 12px">Agent 建議的 ${S.ops.trim?S.have-2:S.have} 秒順序，每格可單獨換掉</p>
    <div class="strip">${SHOTS.map(s=>`<div class="shot"><img src="${A+s.img}" alt="${s.t}"><span class="n">${s.id}</span><div class="d"><h3>${s.t}</h3><small>${s.d}</small></div></div>`).join('')}</div>
   </div>
   <div class="panel"><div class="bar"><h3>會做的動作</h3><small>預選建議，集中確認一次</small></div>
@@ -532,9 +532,9 @@ function plan(){
      <span class="cost">${o.cost?`+${o.cost} 積分`:'免費'}</span></button>`).join('')}</div>
    ${missing?`<div class="alert"><div class="t">素材不夠：目標 ${S.target}s，去停頓後只剩 ${S.have-2}s，還差 ${lack} 秒</div>
      <div class="fixes">
-      <button class="fix" data-do="fix:short"><b>縮短成片</b><span>就用現有 18 秒，目標改成 18s</span><span class="c">0 積分</span></button>
-      <button class="fix" data-do="fix:extend"><b>延長現有畫面</b><span>第 4 鏡放慢到 6.4s，補到 ${S.target} 秒</span><span class="c">0 積分</span></button>
-      <button class="fix" data-do="fix:gen"><b>生成補鏡</b><span>AI 生成 1 段 2 秒海岸空鏡</span><span class="c">+4 積分</span></button>
+      <button class="fix" data-do="fix:short"><b>縮短成片</b><span>就用現有 ${S.have-2} 秒（比目標短 ${lack}s）</span><span class="c">0 積分</span></button>
+      <button class="fix" data-do="fix:extend"><b>延長現有畫面</b><span>第 4 鏡放慢，補 ${lack} 秒到 ${S.target}s</span><span class="c">0 積分</span></button>
+      <button class="fix" data-do="fix:gen"><b>生成補鏡</b><span>AI 生成 1 段 ${lack} 秒海岸空鏡</span><span class="c">+${lack} 積分</span></button>
      </div><p class="sm" style="margin-top:10px">確認前不會執行，也不會扣積分。</p></div>`
     :S.fix?`<div class="alert" style="border-color:#a8e6f6;background:var(--wash)"><div class="t" style="color:var(--deep)">已選補法：${{short:'縮短成片',extend:'延長現有畫面',gen:'生成補鏡 +4 積分'}[S.fix]}</div>
      <p class="sm" style="margin-top:4px">成片時長 ${d}s，總消耗 ${c} 積分。<button class="btn ln" data-do="fix:clear" style="padding:4px 10px;font-size:12px;margin-left:8px">重選</button></p></div>`:''}

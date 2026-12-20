@@ -2,233 +2,260 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<title>先预演，再成片 · CapCut Web 首页融合 Agent · 吴瑜英</title>
+<title>Preview first · CapCut Web 首页融合 Agent · 吴瑜英</title>
 <style>
 @page{size:1920px 1080px;margin:0}
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--ink:#14181d;--dim:#5d6670;--faint:#98a1aa;--hair:#e4e8eb;--teal:#12d3c9;--deep:#05706a;--wash:#e7faf8;--bg:#f4f6f7;--dark:#15181c;--warn:#c2410c}
-body{font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;color:var(--ink);background:#555;-webkit-font-smoothing:antialiased}
-.pg{width:1920px;height:1080px;position:relative;overflow:hidden;background:#fff;page-break-after:always;margin:0 auto}
+:root{
+ --ink:#0b0d10;--ink2:#2c333b;--dim:#6f7883;--faint:#a7afb8;
+ --cyan:#00c8ef;--cyan2:#2fd3f0;--sky:#7be3f7;--ice:#e6f8fd;--deep:#0077a8;
+ --line:#e9edf0;--soft:#f5f7f9}
+body{font-family:"SF Pro Display",-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;color:var(--ink);background:#dfe4ea;-webkit-font-smoothing:antialiased}
+.pg{width:1920px;height:1080px;position:relative;overflow:hidden;page-break-after:always;margin:0 auto;background:#fff}
 @media screen{.pg{margin:0 auto 24px}}
 img{display:block}
-/* common */
-.hd{position:absolute;left:110px;top:72px;right:110px;display:flex;align-items:flex-end;justify-content:space-between}
-.hd h2{font-size:46px;font-weight:800;letter-spacing:-.01em;display:flex;align-items:center;gap:16px}
-.hd h2:before{content:"";width:10px;height:42px;border-radius:5px;background:var(--teal)}
-.hd .nav{font-size:18px;color:var(--faint);letter-spacing:.02em}
-.hd .nav b{color:var(--ink);font-weight:700}
-.pn{position:absolute;right:110px;bottom:46px;font-size:16px;color:var(--faint)}
-.ft{position:absolute;left:110px;bottom:46px;font-size:16px;color:var(--faint)}
-.shot{border-radius:18px;overflow:hidden;box-shadow:0 18px 50px rgba(20,24,29,.12),0 0 0 1px rgba(20,24,29,.06);background:#fff}
-.shot img{width:100%;height:auto}
-.tag{display:inline-flex;align-items:center;gap:8px;font-size:17px;font-weight:700;padding:7px 16px;border-radius:999px;background:var(--wash);color:var(--deep)}
-.tag.dark{background:var(--ink);color:#fff}
-.tag.warn{background:#fff1e8;color:var(--warn)}
-.cap{font-size:20px;color:var(--dim);line-height:1.55}
-.big{font-size:30px;font-weight:800;line-height:1.35}
-.num{font-size:64px;font-weight:800;color:var(--teal);line-height:1}
-.callout{position:absolute;display:flex;align-items:center;gap:12px}
-.callout .dot{width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;font-weight:800;font-size:17px;display:grid;place-items:center;box-shadow:0 0 0 5px #fff}
-.callout .lb{background:#fff;border:1.5px solid var(--ink);border-radius:12px;padding:9px 15px;font-size:19px;font-weight:700;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.1)}
-.line{position:absolute;border-top:2px dashed var(--ink)}
+/* brand */
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;letter-spacing:-.01em}
+.logo svg{width:26px;height:26px}
+.corner{position:absolute;left:96px;right:96px;top:52px;display:flex;align-items:center;justify-content:space-between}
+.corner .sec{font-size:16px;color:var(--faint);font-weight:600;letter-spacing:.04em}
+.corner .sec b{color:var(--ink);font-weight:800}
+.pno{position:absolute;right:96px;bottom:44px;font-size:15px;color:var(--faint);font-weight:600}
+.foot{position:absolute;left:96px;bottom:44px;font-size:15px;color:var(--faint)}
+/* type */
+.grad{background:linear-gradient(90deg,#00c8ef,#4aa8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.h1{font-size:60px;font-weight:800;letter-spacing:-.025em;line-height:1.16}
+.sub{font-size:21px;color:var(--dim);line-height:1.6}
+.h3{font-size:26px;font-weight:800;line-height:1.3;letter-spacing:-.01em}
+.p{font-size:18px;color:var(--dim);line-height:1.6}
+.en{font-size:15px;font-weight:700;letter-spacing:.14em;color:var(--cyan);text-transform:uppercase}
+/* components */
+.card{border-radius:24px;background:#fff;border:1.5px solid var(--line)}
+.soft{border-radius:24px;background:var(--soft)}
+.frame{border-radius:20px;overflow:hidden;border:1.5px solid var(--line);background:#fff}
+.frame img{width:100%;height:auto}
+.fill img{width:100%;height:100%;object-fit:cover}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;font-size:16px;font-weight:700;background:var(--soft);color:var(--ink2)}
+.pill.cy{background:linear-gradient(90deg,#7be3f7,#2fd3f0);color:#04364a}
+.pill.bk{background:var(--ink);color:#fff}
+.pill.or{background:#fff3ec;color:#c2410c}
+.num{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--cyan);color:#fff;font-weight:800;font-size:18px;flex:none}
+.anno{position:absolute;display:flex;align-items:center;gap:9px}
+.anno .n{width:32px;height:32px;border-radius:50%;background:var(--cyan);color:#fff;font-weight:800;font-size:15px;display:grid;place-items:center;border:2.5px solid #fff}
+.anno .t{padding:7px 14px;border-radius:999px;background:#fff;border:1.5px solid var(--ink);font-size:17px;font-weight:700;white-space:nowrap}
+.arrow{color:#c5ccd4;font-size:34px;font-weight:300}
 </style>
 </head>
 <body>
 
-<!-- 01 封面 -->
-<section class="pg" style="background:var(--dark);color:#fff">
- <img src="crops/home_full.png" style="position:absolute;right:-120px;top:150px;width:1180px;border-radius:22px;opacity:.95;box-shadow:0 30px 80px rgba(0,0,0,.5);transform:rotate(-2deg)">
- <div style="position:absolute;left:120px;top:110px;font-size:20px;letter-spacing:.2em;color:#7ee8e1;font-weight:700">CAPCUT DESIGN TEST · 题二</div>
- <div style="position:absolute;left:120px;top:330px">
-  <div style="font-size:120px;font-weight:900;line-height:1.08;letter-spacing:-.02em">先预演，<br>再成片</div>
-  <div style="width:120px;height:8px;border-radius:4px;background:var(--teal);margin:44px 0 36px"></div>
-  <div style="font-size:30px;color:#c9d0d6;font-weight:500">CapCut Web 首页融合 Agent</div>
- </div>
- <div style="position:absolute;left:120px;bottom:100px;display:flex;gap:56px;font-size:20px;color:#9aa4ad">
-  <div><div style="color:#fff;font-weight:700;font-size:22px">吴瑜英</div>AI 产品设计</div>
-  <div><div style="color:#fff;font-weight:700;font-size:22px">2026.12</div>可交互 Demo + 说明</div>
-  <div><div style="color:#7ee8e1;font-weight:700;font-size:22px">wuyuying003.github.io/capcut-agent-preview</div>Demo 地址</div>
- </div>
-</section>
-
-<!-- 02 现状 -->
-<section class="pg">
- <div class="hd"><h2>现状：首页在卖模型</h2><div class="nav"><b>01 现状</b> · 02 竞品 · 03 策略 · 04 流程 · 05 关键页</div></div>
- <div class="shot" style="position:absolute;left:110px;top:200px;width:1120px"><img src="crops/real-home-a.jpg"></div>
- <div class="callout" style="left:430px;top:250px"><span class="dot">1</span><span class="lb">首屏是 Seedance 2.6 营销位</span></div>
- <div class="callout" style="left:480px;top:418px"><span class="dot">2</span><span class="lb">没有地方说「我手上有什么」</span></div>
- <div class="callout" style="left:300px;top:560px"><span class="dot">3</span><span class="lb">热门功能全是工具名</span></div>
- <div class="callout" style="left:900px;top:212px"><span class="dot">4</span><span class="lb">看不到积分</span></div>
- <div style="position:absolute;left:1300px;top:200px;width:510px">
-  <div class="tag">1 分钟后同一位置</div>
-  <div class="shot" style="margin-top:18px"><img src="crops/real-home-b.jpg"></div>
-  <div class="cap" style="margin-top:14px">首卡换成活动图 → <b style="color:var(--ink)">营销位按时间轮换</b></div>
- </div>
- <div style="position:absolute;left:1300px;top:640px;width:510px;background:var(--dark);color:#fff;border-radius:20px;padding:34px 36px">
-  <div style="font-size:18px;color:#7ee8e1;font-weight:700;letter-spacing:.1em">问题定义</div>
-  <div style="font-size:34px;font-weight:800;line-height:1.35;margin-top:14px">门槛不是不会写提示词，<br>是<span style="color:#7ee8e1">猜不到结果</span></div>
- </div>
- <div class="ft">2026-12-20 CapCut Web 实拍</div><div class="pn">02</div>
-</section>
-
-<!-- 03 问卷 -->
-<section class="pg" style="background:var(--bg)">
- <div class="hd"><h2>问了，但首屏没用上</h2><div class="nav"><b>01 现状</b> · 02 竞品 · 03 策略 · 04 流程 · 05 关键页</div></div>
- <div style="position:absolute;left:110px;top:210px;right:110px;display:flex;align-items:center;gap:22px">
-  <div style="flex:1"><div class="tag dark">1/3 角色</div><div class="shot" style="margin-top:16px"><img src="crops/real-survey-1.jpg"></div></div>
-  <div style="font-size:40px;color:var(--faint)">→</div>
-  <div style="flex:1"><div class="tag dark">2/3 想做什么</div><div class="shot" style="margin-top:16px"><img src="crops/real-survey-2.jpg"></div></div>
-  <div style="font-size:40px;color:var(--faint)">→</div>
-  <div style="flex:1"><div class="tag dark">3/3 视频类型</div><div class="shot" style="margin-top:16px"><img src="crops/real-survey-3.jpg"></div></div>
-  <div style="font-size:40px;color:var(--faint)">→</div>
-  <div style="flex:1"><div class="tag warn">提交后首页</div><div class="shot" style="margin-top:16px"><img src="crops/real-home-a.jpg"></div></div>
- </div>
- <div style="position:absolute;left:110px;right:110px;top:640px;display:flex;gap:30px">
-  <div style="flex:1;background:#fff;border-radius:20px;padding:34px 38px">
-   <div class="num">3 步</div><div class="big" style="margin-top:16px">新用户进来先答问卷</div><div class="cap" style="margin-top:8px">「您的意見有助於我們為您提供個人化體驗」</div></div>
-  <div style="flex:1;background:#fff;border-radius:20px;padding:34px 38px">
-   <div class="num" style="color:var(--warn)">0 处</div><div class="big" style="margin-top:16px">首屏未观察到变化</div><div class="cap" style="margin-top:8px">标题、输入框、热门功能与问卷前一致</div></div>
-  <div style="flex:1;background:var(--dark);color:#fff;border-radius:20px;padding:34px 38px">
-   <div style="font-size:18px;color:#7ee8e1;font-weight:700;letter-spacing:.1em">机会点</div>
-   <div class="big" style="margin-top:16px">让问卷答案决定<br><span style="color:#7ee8e1">首页从哪开始</span></div></div>
- </div>
- <div class="ft">只验证了首屏；灵感流排序是否个性化未验证</div><div class="pn">03</div>
-</section>
-
-<!-- 04 竞品 -->
-<section class="pg">
- <div class="hd"><h2>竞品：可以借的 4 个做法</h2><div class="nav">01 现状 · <b>02 竞品</b> · 03 策略 · 04 流程 · 05 关键页</div></div>
- <div style="position:absolute;left:110px;right:110px;top:200px;display:grid;grid-template-columns:repeat(4,1fr);gap:30px">
-  <div><div class="shot" style="height:250px"><img src="crops/c-firefly.jpg" style="height:100%;width:100%;object-fit:cover;object-position:right top"></div>
-   <div class="tag" style="margin-top:22px">Adobe Firefly</div><div class="big" style="margin-top:12px">先设条件<br>再出初稿</div><div class="cap" style="margin-top:8px">画幅、时长、素材范围摆在 Create 前</div></div>
-  <div><div class="shot" style="height:250px"><img src="crops/c-wisecut.jpg" style="height:100%;width:100%;object-fit:cover;object-position:left top"></div>
-   <div class="tag" style="margin-top:22px">Wisecut</div><div class="big" style="margin-top:12px">删掉的<br>还能找回</div><div class="cap" style="margin-top:8px">被删片段标 Removed，可恢复</div></div>
-  <div><div class="shot" style="height:250px"><img src="crops/c-descript.jpg" style="height:100%;width:100%;object-fit:cover;object-position:right top"></div>
-   <div class="tag" style="margin-top:22px">Descript</div><div class="big" style="margin-top:12px">有画面了<br>才给局部指令</div><div class="cap" style="margin-top:8px">右侧助手跟着选区给建议</div></div>
-  <div><div class="shot" style="height:250px"><img src="crops/c-canva.jpg" style="height:100%;width:100%;object-fit:cover;object-position:center top"></div>
-   <div class="tag" style="margin-top:22px">Canva</div><div class="big" style="margin-top:12px">按产出物<br>不按工具名</div><div class="cap" style="margin-top:8px">首页入口是「你要做什么」</div></div>
- </div>
- <div style="position:absolute;left:110px;right:110px;bottom:120px;display:flex;align-items:center;gap:28px;background:var(--bg);border-radius:20px;padding:30px 40px">
-  <div class="shot" style="width:220px;flex:none"><img src="crops/c-invideo.jpg"></div>
-  <div class="shot" style="width:220px;flex:none"><img src="crops/c-opus.jpg"></div>
-  <div style="font-size:28px;font-weight:800;line-height:1.4">InVideo、OpusClip 都只留一个大输入框<br><span style="color:var(--dim);font-weight:500;font-size:22px">但输入后直接出结果，用户事前不知道会得到什么</span></div>
- </div>
- <div class="pn">04</div>
-</section>
-
-<!-- 05 策略 -->
-<section class="pg" style="background:var(--dark);color:#fff">
- <div class="hd"><h2 style="color:#fff">策略：先预演，再成片</h2><div class="nav" style="color:#6b747c">01 现状 · 02 竞品 · <b style="color:#fff">03 策略</b> · 04 流程 · 05 关键页</div></div>
- <div style="position:absolute;left:110px;right:110px;top:250px;display:flex;align-items:center;justify-content:space-between">
-  <div style="text-align:center;width:330px"><div style="width:230px;height:230px;border-radius:50%;background:#22272d;margin:0 auto;display:grid;place-items:center;font-size:30px;font-weight:800;color:#6b747c">说完<br>直接执行</div><div style="margin-top:24px;font-size:20px;color:#6b747c">现在的 Skills / AutoCut</div></div>
-  <div style="font-size:60px;color:#3a4148">→</div>
-  <div style="text-align:center;width:330px"><div style="width:230px;height:230px;border-radius:50%;background:#000;border:3px solid var(--teal);margin:0 auto;display:grid;place-items:center;font-size:30px;font-weight:800;color:var(--teal)">先看<br>它要做什么</div><div style="margin-top:24px;font-size:20px;color:#c9d0d6">时长 · 动作 · 积分</div></div>
-  <div style="font-size:60px;color:#3a4148">+</div>
-  <div style="text-align:center;width:330px"><div style="width:230px;height:230px;border-radius:50%;background:#000;border:3px solid var(--teal);margin:0 auto;display:grid;place-items:center;font-size:30px;font-weight:800;color:var(--teal)">每一步<br>都能退</div><div style="margin-top:24px;font-size:20px;color:#c9d0d6">暂停 · 撤销 · 换一版</div></div>
- </div>
- <div style="position:absolute;left:110px;right:110px;bottom:130px;display:grid;grid-template-columns:1fr 1fr;gap:30px">
-  <div style="background:#1f2328;border-radius:20px;padding:32px 38px"><div style="color:#7ee8e1;font-weight:700;font-size:18px;letter-spacing:.1em">目标 1</div><div style="font-size:30px;font-weight:800;margin-top:12px">更快判断从哪开始</div><div style="color:#9aa4ad;font-size:20px;margin-top:8px">问卷决定首卡 · 按手上有什么分流</div></div>
-  <div style="background:#1f2328;border-radius:20px;padding:32px 38px"><div style="color:#7ee8e1;font-weight:700;font-size:18px;letter-spacing:.1em">目标 2</div><div style="font-size:30px;font-weight:800;margin-top:12px">看懂 Agent 能帮你做什么</div><div style="color:#9aa4ad;font-size:20px;margin-top:8px">方案摊开 · 过程可见 · 结果逐条采纳</div></div>
- </div>
- <div class="pn" style="color:#6b747c">05</div>
-</section>
-
-<!-- 06 主流程 -->
-<section class="pg" style="background:var(--bg)">
- <div class="hd"><h2>主流程：5 步走完</h2><div class="nav">01 现状 · 02 竞品 · 03 策略 · <b>04 流程</b> · 05 关键页</div></div>
- <div style="position:absolute;left:110px;right:110px;top:200px;display:grid;grid-template-columns:repeat(5,1fr);gap:22px">
-  <div><div class="num" style="font-size:44px">01</div><div class="big" style="font-size:26px;margin:8px 0 16px">填问卷</div><div class="shot" style="height:250px;display:grid;place-items:center;background:#fff"><img src="crops/survey3.png" style="width:100%;height:100%;object-fit:contain"></div><div class="cap" style="margin-top:14px;font-size:18px">告诉你提交后<br>首页从哪开始</div></div>
-  <div><div class="num" style="font-size:44px">02</div><div class="big" style="font-size:26px;margin:8px 0 16px">放素材</div><div class="shot" style="height:250px;display:grid;place-items:center;background:#fff"><img src="crops/upload_done.png" style="width:100%;height:100%;object-fit:contain"></div><div class="cap" style="margin-top:14px;font-size:18px">上传不扣积分<br>读完素材才算方案</div></div>
-  <div><div class="num" style="font-size:44px">03</div><div class="big" style="font-size:26px;margin:8px 0 16px">看方案</div><div class="shot" style="height:250px"><img src="crops/plan_ops.png" style="width:100%;height:100%;object-fit:cover;object-position:top"></div><div class="cap" style="margin-top:14px;font-size:18px">动作可勾选<br>确认一次才开始</div></div>
-  <div><div class="num" style="font-size:44px">04</div><div class="big" style="font-size:26px;margin:8px 0 16px">看它剪</div><div class="shot" style="height:250px"><img src="crops/run_fail.png" style="width:100%;height:100%;object-fit:cover;object-position:top"></div><div class="cap" style="margin-top:14px;font-size:18px">每步可撤销<br>失败只退那一步</div></div>
-  <div><div class="num" style="font-size:44px">05</div><div class="big" style="font-size:26px;margin:8px 0 16px">逐条采纳</div><div class="shot" style="height:250px"><img src="crops/review_stage.png" style="width:100%;height:100%;object-fit:cover;object-position:top"></div><div class="cap" style="margin-top:14px;font-size:18px">对照原片<br>换一版不覆盖</div></div>
- </div>
- <div style="position:absolute;left:110px;right:110px;bottom:110px;height:4px;background:linear-gradient(90deg,var(--teal),var(--deep));border-radius:2px"></div>
- <div style="position:absolute;left:110px;bottom:70px;font-size:18px;color:var(--dim)">「只有想法」跳过第 02 步，先看 3 个方向；「已有成片」单项修改不出方案卡</div>
- <div class="pn">06</div>
-</section>
-
-<!-- 07 首页 + 问卷 -->
-<section class="pg">
- <div class="hd"><h2>01 问卷决定首页从哪开始</h2><div class="nav">01 现状 · 02 竞品 · 03 策略 · 04 流程 · <b>05 关键页</b></div></div>
- <div class="shot" style="position:absolute;left:110px;top:200px;width:760px"><img src="crops/survey3.png"></div>
- <div class="callout" style="left:150px;top:620px"><span class="dot">1</span><span class="lb">题目沿用原问卷</span></div>
- <div class="callout" style="left:460px;top:690px"><span class="dot">2</span><span class="lb">新增：告诉你提交后去哪</span></div>
- <div style="position:absolute;left:920px;top:330px;font-size:60px;color:var(--faint)">→</div>
- <div class="shot" style="position:absolute;left:1010px;top:200px;width:800px"><img src="crops/hero.png"></div>
- <div class="shot" style="position:absolute;left:1010px;top:500px;width:800px"><img src="crops/cards.png"></div>
- <div class="callout" style="left:1350px;top:440px"><span class="dot">3</span><span class="lb">问卷答案显示在这，可改</span></div>
- <div class="callout" style="left:1040px;top:520px"><span class="dot">4</span><span class="lb">推荐卡排第一</span></div>
- <div style="position:absolute;left:110px;bottom:110px;display:flex;gap:18px">
-  <span class="tag">学生 → 只有想法</span><span class="tag">全职创作者 → 有素材</span><span class="tag">专业剪辑 → 已有成片</span><span class="tag" style="background:var(--bg);color:var(--dim)">跳过 → 默认顺序</span>
- </div>
- <div class="pn">07</div>
-</section>
-
-<!-- 08 放素材 -->
-<section class="pg" style="background:var(--bg)">
- <div class="hd"><h2>02 素材在这一步进来</h2><div class="nav">01 现状 · 02 竞品 · 03 策略 · 04 流程 · <b>05 关键页</b></div></div>
- <div class="shot" style="position:absolute;left:110px;top:200px;width:1100px"><img src="crops/upload_done.png"></div>
- <div class="callout" style="left:260px;top:570px"><span class="dot">1</span><span class="lb">读完就告诉你：4 段 · 20s · 开头有停顿</span></div>
- <div class="callout" style="left:300px;top:742px"><span class="dot">2</span><span class="lb">选想剪成什么，还没开始剪</span></div>
- <div style="position:absolute;left:1270px;top:200px;width:540px">
-  <div class="big">三个入口，同一步</div>
-  <div style="margin-top:28px;display:grid;gap:16px">
-   <div style="background:#fff;border-radius:16px;padding:22px 26px;display:flex;align-items:center;justify-content:space-between"><span style="font-size:22px;font-weight:700">点「我有素材」</span><span class="tag">→ 放素材</span></div>
-   <div style="background:#fff;border-radius:16px;padding:22px 26px;display:flex;align-items:center;justify-content:space-between"><span style="font-size:22px;font-weight:700">输入框点 ＋</span><span class="tag">→ 放素材</span></div>
-   <div style="background:#fff;border-radius:16px;padding:22px 26px;display:flex;align-items:center;justify-content:space-between"><span style="font-size:22px;font-weight:700">只写一句就发送</span><span class="tag warn">→ 先问要素材</span></div>
-   <div style="background:#fff;border-radius:16px;padding:22px 26px;display:flex;align-items:center;justify-content:space-between"><span style="font-size:22px;font-weight:700">只有想法</span><span class="tag" style="background:var(--bg);color:var(--dim)">不用放</span></div>
+<!-- 01 COVER -->
+<section class="pg" style="background:radial-gradient(820px 620px at 92% 18%,rgba(123,227,247,.55),transparent 68%),radial-gradient(680px 520px at 72% 92%,rgba(201,194,255,.42),transparent 66%),#fff">
+ <div class="corner"><div class="logo"><svg viewBox="0 0 24 24"><path d="M3 6h18l-6 6 6 6H3l6-6z" fill="#0b0d10"/></svg>CapCut</div><span class="pill">设计测试 · 题二</span></div>
+ <div style="position:absolute;left:96px;top:230px;width:900px">
+  <div class="en">AI Product Design · 2026.12</div>
+  <div style="font-size:120px;font-weight:900;line-height:1.04;letter-spacing:-.04em;margin-top:26px;white-space:nowrap">Preview<span class="grad">.</span></div>
+  <div style="font-size:76px;font-weight:900;line-height:1.15;letter-spacing:-.03em;margin-top:14px;white-space:nowrap">先预演，再成片</div>
+  <div class="sub" style="margin-top:36px;font-size:26px;color:var(--ink2)">CapCut Web 首页融合 Agent</div>
+  <div style="display:flex;gap:12px;margin-top:40px;align-items:center">
+   <span class="pill cy" style="font-size:19px;padding:12px 24px">Try the demo ↗</span><span style="font-size:18px;color:var(--dim);font-weight:600">wuyuying003.github.io/capcut-agent-preview</span>
   </div>
-  <div class="shot" style="margin-top:28px"><img src="crops/hero_clips.png"></div>
-  <div class="cap" style="margin-top:12px;font-size:18px">回到首页，素材挂在输入框上，预演条亮起</div>
  </div>
- <div class="pn">08</div>
+ <div class="frame" style="position:absolute;left:1010px;top:170px;width:820px"><img src="crops/home_full.png"></div>
+ <div class="card" style="position:absolute;left:940px;top:640px;width:308px;padding:12px">
+  <div class="fill" style="height:170px;border-radius:14px;overflow:hidden"><img src="crops/clip-01-sunset.jpg"></div>
+  <div style="font-weight:800;font-size:19px;margin-top:12px">4 段素材 → 18 秒短片</div><div class="p" style="font-size:15px">先看方案 · 约 2 积分</div>
+ </div>
+ <div class="frame" style="position:absolute;left:1600px;top:590px;width:228px;padding:8px"><div class="fill" style="height:300px;border-radius:14px;overflow:hidden"><img src="crops/preview-vertical.jpg"></div></div>
+ <div class="foot" style="color:var(--dim);font-size:18px"><b style="color:var(--ink)">吴瑜英</b>　AI 产品设计　·　2026.12</div>
 </section>
 
-<!-- 09 方案卡 -->
+<!-- 02 PROBLEM -->
 <section class="pg">
- <div class="hd"><h2>03 先看方案，确认一次才开始</h2><div class="nav">01 现状 · 02 竞品 · 03 策略 · 04 流程 · <b>05 关键页</b></div></div>
- <div class="shot" style="position:absolute;left:110px;top:200px;width:880px"><img src="crops/plan_strip.png"></div>
- <div class="shot" style="position:absolute;left:110px;top:500px;width:880px"><img src="crops/plan_fixed.png" style="height:420px;object-fit:cover;object-position:top"></div>
- <div class="callout" style="left:780px;top:180px"><span class="dot">1</span><span class="lb">分镜顺序，每格可换</span></div>
- <div class="callout" style="left:700px;top:520px"><span class="dot">2</span><span class="lb">动作可勾选，标价</span></div>
- <div style="position:absolute;left:1060px;top:200px;width:750px">
-  <div class="shot" style="width:380px"><img src="crops/plan_cost.png"></div>
-  <div class="callout" style="position:relative;margin-top:-30px;margin-left:300px"><span class="dot">3</span><span class="lb">时长、积分、能不能退</span></div>
-  <div style="margin-top:50px;background:#fff1e8;border-radius:20px;padding:30px 34px">
-   <div class="tag warn">素材不够时</div>
-   <div class="big" style="margin-top:14px">还差 2 秒 → 给 3 个补法</div>
-   <div style="display:flex;gap:12px;margin-top:20px">
-    <div style="flex:1;background:#fff;border-radius:14px;padding:16px 18px"><div style="font-weight:800;font-size:20px">缩短</div><div class="cap" style="font-size:17px">0 积分</div></div>
-    <div style="flex:1;background:#fff;border-radius:14px;padding:16px 18px"><div style="font-weight:800;font-size:20px">放慢一镜</div><div class="cap" style="font-size:17px">0 积分</div></div>
-    <div style="flex:1;background:#fff;border-radius:14px;padding:16px 18px"><div style="font-weight:800;font-size:20px">生成补镜</div><div class="cap" style="font-size:17px">+4 积分</div></div>
+ <div class="corner"><div class="logo"><svg viewBox="0 0 24 24"><path d="M3 6h18l-6 6 6 6H3l6-6z" fill="#0b0d10"/></svg>CapCut</div><div class="sec"><b>01</b> / 05　Problem</div></div>
+ <div style="position:absolute;left:96px;top:128px"><div class="en">Problem</div><div class="h1" style="margin-top:10px">首页在卖<span class="grad">模型</span>，不在接住用户</div></div>
+ <div class="frame" style="position:absolute;left:96px;top:290px;width:1130px"><img src="crops/real-home-a.jpg"></div>
+ <div class="anno" style="left:420px;top:322px"><span class="n">1</span><span class="t">首屏是 Seedance 2.6 营销位</span></div>
+ <div class="anno" style="left:500px;top:492px"><span class="n">2</span><span class="t">没地方说「我手上有什么」</span></div>
+ <div class="anno" style="left:300px;top:640px"><span class="n">3</span><span class="t">热门功能全是工具名</span></div>
+ <div class="anno" style="left:930px;top:310px"><span class="n">4</span><span class="t">看不到积分</span></div>
+ <div style="position:absolute;left:1278px;top:290px;width:546px">
+  <div class="card" style="padding:10px"><div class="frame" style="border:0"><img src="crops/real-home-b.jpg"></div>
+   <div style="padding:12px 8px 4px;display:flex;align-items:center;justify-content:space-between"><span class="pill">1 分钟后，同一位置</span><span style="font-weight:800;font-size:18px">→ 变成活动图</span></div></div>
+  <div class="soft" style="margin-top:22px;padding:28px 30px">
+   <div class="en" style="color:var(--deep)">问题定义</div>
+   <div style="font-size:32px;font-weight:800;line-height:1.38;margin-top:10px">门槛不是不会写提示词，<br>是<span class="grad">猜不到结果</span></div>
+  </div>
+ </div>
+ <div class="foot">2026-12-20 CapCut Web 实拍</div><div class="pno">02</div>
+</section>
+
+<!-- 03 SURVEY -->
+<section class="pg" style="background:var(--soft)">
+ <div class="corner"><div class="logo"><svg viewBox="0 0 24 24"><path d="M3 6h18l-6 6 6 6H3l6-6z" fill="#0b0d10"/></svg>CapCut</div><div class="sec"><b>01</b> / 05　Insight</div></div>
+ <div style="position:absolute;left:96px;top:128px"><div class="en">Insight</div><div class="h1" style="margin-top:10px">问卷问了 3 步，首屏<span class="grad">没用上</span></div></div>
+ <div style="position:absolute;left:96px;right:96px;top:300px;display:flex;align-items:center;gap:16px">
+  <div class="card" style="flex:1;padding:12px"><div class="frame" style="border:0"><img src="crops/q1.png"></div><div style="padding:12px 8px 4px;font-weight:800;font-size:19px">1/3　你是谁</div></div>
+  <div class="arrow">→</div>
+  <div class="card" style="flex:1;padding:12px"><div class="frame" style="border:0"><img src="crops/q2.png"></div><div style="padding:12px 8px 4px;font-weight:800;font-size:19px">2/3　想做什么</div></div>
+  <div class="arrow">→</div>
+  <div class="card" style="flex:1;padding:12px"><div class="frame" style="border:0"><img src="crops/q3.png"></div><div style="padding:12px 8px 4px;font-weight:800;font-size:19px">3/3　视频类型</div></div>
+  <div class="arrow">→</div>
+  <div class="card" style="flex:1;padding:12px;border-color:#ffd9c9"><div class="frame" style="border:0"><img src="crops/real-home-a.jpg"></div><div style="padding:12px 8px 4px;font-weight:800;font-size:19px;color:#c2410c">提交后：首页不变</div></div>
+ </div>
+ <div style="position:absolute;left:96px;right:96px;top:740px;display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:22px">
+  <div class="card" style="padding:30px 34px"><div style="font-size:84px;font-weight:900;line-height:1" class="grad">3</div><div class="h3" style="margin-top:12px;font-size:23px">步问卷，新用户先答完</div></div>
+  <div class="card" style="padding:30px 34px"><div style="font-size:84px;font-weight:900;line-height:1;color:#f97316">0</div><div class="h3" style="margin-top:12px;font-size:23px">处首屏可见的变化</div></div>
+  <div style="border-radius:24px;padding:30px 34px;background:linear-gradient(110deg,#7be3f7,#36d6f2 55%,#9ad9ff)"><div class="en" style="color:#04364a">机会点</div><div style="font-size:32px;font-weight:800;line-height:1.32;margin-top:10px;color:#04364a">让问卷答案决定首页从哪开始</div></div>
+ </div>
+ <div class="foot">只验证了首屏；灵感流排序是否个性化未验证</div><div class="pno">03</div>
+</section>
+
+<!-- 04 BENCHMARK -->
+<section class="pg">
+ <div class="corner"><div class="logo"><svg viewBox="0 0 24 24"><path d="M3 6h18l-6 6 6 6H3l6-6z" fill="#0b0d10"/></svg>CapCut</div><div class="sec"><b>02</b> / 05　Benchmark</div></div>
+ <div style="position:absolute;left:96px;top:128px"><div class="en">Benchmark</div><div class="h1" style="margin-top:10px">从 6 个产品里，借 <span class="grad">4 个做法</span></div></div>
+ <div style="position:absolute;left:96px;right:96px;top:300px;display:grid;grid-template-columns:repeat(4,1fr);gap:22px">
+  <div class="card" style="padding:12px"><div class="fill" style="height:238px;border-radius:16px;overflow:hidden"><img src="crops/c-firefly.jpg" style="object-position:right top"></div><div style="padding:18px 8px 8px"><span class="pill" style="font-size:15px;padding:6px 13px">Adobe Firefly</span><div class="h3" style="margin-top:12px;font-size:24px">先设条件，再出初稿</div></div></div>
+  <div class="card" style="padding:12px"><div class="fill" style="height:238px;border-radius:16px;overflow:hidden"><img src="crops/c-wisecut.jpg" style="object-position:left top"></div><div style="padding:18px 8px 8px"><span class="pill" style="font-size:15px;padding:6px 13px">Wisecut</span><div class="h3" style="margin-top:12px;font-size:24px">删掉的还能找回</div></div></div>
+  <div class="card" style="padding:12px"><div class="fill" style="height:238px;border-radius:16px;overflow:hidden"><img src="crops/c-descript.jpg" style="object-position:right top"></div><div style="padding:18px 8px 8px"><span class="pill" style="font-size:15px;padding:6px 13px">Descript</span><div class="h3" style="margin-top:12px;font-size:24px">有画面了才给指令</div></div></div>
+  <div class="card" style="padding:12px"><div class="fill" style="height:238px;border-radius:16px;overflow:hidden"><img src="crops/c-canva.jpg" style="object-position:center top"></div><div style="padding:18px 8px 8px"><span class="pill" style="font-size:15px;padding:6px 13px">Canva</span><div class="h3" style="margin-top:12px;font-size:24px">按产出物，不按工具名</div></div></div>
+ </div>
+ <div class="soft" style="position:absolute;left:96px;right:96px;top:780px;padding:18px 24px;display:flex;align-items:center;gap:22px">
+  <div class="fill" style="width:230px;height:118px;border-radius:12px;overflow:hidden;flex:none"><img src="crops/c-invideo.jpg"></div>
+  <div class="fill" style="width:230px;height:118px;border-radius:12px;overflow:hidden;flex:none"><img src="crops/c-opus.jpg"></div>
+  <div><div style="font-size:27px;font-weight:800">InVideo、OpusClip：一个大输入框</div><div class="p" style="margin-top:4px">输入后直接出结果 —— <b style="color:#c2410c">事前不知道会得到什么</b></div></div>
+ </div>
+ <div class="pno">04</div>
+</section>
+
+<!-- 05 STRATEGY -->
+<section class="pg" style="background:var(--soft)">
+ <div class="corner"><div class="logo"><svg viewBox="0 0 24 24"><path d="M3 6h18l-6 6 6 6H3l6-6z" fill="#0b0d10"/></svg>CapCut</div><div class="sec"><b>03</b> / 05　Strategy</div></div>
+ <div style="position:absolute;left:96px;top:128px"><div class="en">Strategy</div><div class="h1" style="margin-top:10px">From “do it” to “<span class="grad">preview it</span>”</div></div>
+ <div style="position:absolute;left:96px;right:96px;top:318px;display:flex;align-items:center;justify-content:center;gap:44px">
+  <div style="text-align:center"><div style="width:270px;height:270px;border-radius:50%;background:#fff;border:2px dashed #cbd3db;display:grid;place-items:center;font-size:30px;font-weight:800;color:var(--faint);line-height:1.3">说完<br>直接执行</div><div class="p" style="margin-top:18px">现在的 Skills / AutoCut</div></div>
+  <div class="arrow" style="font-size:54px">→</div>
+  <div style="text-align:center"><div style="width:270px;height:270px;border-radius:50%;background:linear-gradient(140deg,#9be9fb,#2fd3f0);display:grid;place-items:center;font-size:32px;font-weight:900;color:#04364a;line-height:1.3">先看<br>它要做什么</div><div class="p" style="margin-top:18px;color:var(--ink);font-weight:700">时长 · 动作 · 积分</div></div>
+  <div class="arrow" style="font-size:54px">+</div>
+  <div style="text-align:center"><div style="width:270px;height:270px;border-radius:50%;background:linear-gradient(140deg,#e6e2ff,#c9c2ff);display:grid;place-items:center;font-size:32px;font-weight:900;color:#2b2366;line-height:1.3">每一步<br>都能退</div><div class="p" style="margin-top:18px;color:var(--ink);font-weight:700">暂停 · 撤销 · 换一版</div></div>
+ </div>
+ <div style="position:absolute;left:96px;right:96px;top:760px;display:grid;grid-template-columns:1fr 1fr;gap:22px">
+  <div class="card" style="padding:24px 30px;display:flex;align-items:center;gap:18px"><span class="num">1</span><div><div class="h3" style="font-size:25px">更快判断从哪开始</div><div class="p">问卷决定首卡 · 按手上有什么分流</div></div></div>
+  <div class="card" style="padding:24px 30px;display:flex;align-items:center;gap:18px"><span class="num">2</span><div><div class="h3" style="font-size:25px">看懂 Agent 能帮你做什么</div><div class="p">方案摊开 · 过程可见 · 逐条采纳</div></div></div>
+ </div>
+ <div class="pno">05</div>
+</section>
+
+<!-- 06 FLOW: 3+2 big cards -->
+<section class="pg">
+ <div class="corner"><div class="logo"><svg viewBox="0 0 24 24"><path d="M3 6h18l-6 6 6 6H3l6-6z" fill="#0b0d10"/></svg>CapCut</div><div class="sec"><b>04</b> / 05　User flow</div></div>
+ <div style="position:absolute;left:96px;top:128px"><div class="en">User flow</div><div class="h1" style="margin-top:10px">5 步，从问卷到<span class="grad">成片</span></div></div>
+ <div style="position:absolute;left:96px;right:96px;top:290px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px">
+  <div class="card" style="padding:10px"><div class="fill" style="height:294px;border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--line)"><img src="crops/q3.png" style="object-fit:contain"></div><div style="padding:12px 8px 6px;display:flex;align-items:baseline;gap:10px"><b style="font-size:24px">1　填问卷</b><span class="p" style="font-size:17px">首卡跟着答案变</span></div></div>
+  <div class="card" style="padding:10px"><div class="fill" style="height:294px;border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--line)"><img src="crops/upload_main.png" style="object-fit:contain;object-position:top"></div><div style="padding:12px 8px 6px;display:flex;align-items:baseline;gap:10px"><b style="font-size:24px">2　放素材</b><span class="p" style="font-size:17px">上传不扣积分</span></div></div>
+  <div class="card" style="padding:10px"><div class="fill" style="height:294px;border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--line)"><img src="crops/plan_main.png" style="object-fit:cover;object-position:top;transform:scale(1.0)"></div><div style="padding:12px 8px 6px;display:flex;align-items:baseline;gap:10px"><b style="font-size:24px">3　看方案</b><span class="p" style="font-size:17px">确认一次才开始</span></div></div>
+  <div class="card" style="padding:10px"><div class="fill" style="height:214px;border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--line)"><img src="crops/run_caps.png" style="object-fit:contain;object-position:top"></div><div style="padding:12px 8px 6px;display:flex;align-items:baseline;gap:10px"><b style="font-size:24px">4　看它剪</b><span class="p" style="font-size:17px">每步都能撤</span></div></div>
+  <div class="card" style="padding:10px"><div class="fill" style="height:214px;border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--line)"><img src="crops/review_keep2.png" style="object-fit:cover;object-position:top"></div><div style="padding:12px 8px 6px;display:flex;align-items:baseline;gap:10px"><b style="font-size:24px">5　逐条采纳</b><span class="p" style="font-size:17px">换一版不覆盖</span></div></div>
+  <div class="soft" style="padding:22px 26px;display:flex;flex-direction:column;justify-content:center;gap:16px;background:#eaf8fd">
+   <div><span class="pill cy">分支</span><span style="font-size:21px;font-weight:800;margin-left:8px">只有想法 → 跳过第 2 步</span><div class="p" style="margin-left:4px">先看 3 个方向，0 积分</div></div>
+   <div style="height:1.5px;background:#c9ebf5"></div>
+   <div><span class="pill">分支</span><span style="font-size:21px;font-weight:800;margin-left:8px">已有成片 → 单项修改</span><div class="p" style="margin-left:4px">只改画幅、换语言，不出方案卡</div></div>
+  </div>
+ </div>
+ <div class="pno">06</div>
+</section>
+
+<!-- 07 STEP 01 问卷→首页 -->
+<section class="pg">
+ <div class="corner"><div class="logo"><svg viewBox="0 0 24 24"><path d="M3 6h18l-6 6 6 6H3l6-6z" fill="#0b0d10"/></svg>CapCut</div><div class="sec"><b>05</b> / 05　Key screens</div></div>
+ <div style="position:absolute;left:96px;top:128px"><div class="en">Step 01 · Onboarding</div><div class="h1" style="margin-top:10px">问卷答案，决定<span class="grad">首页第一张卡</span></div></div>
+ <div class="card" style="position:absolute;left:96px;top:300px;width:730px;padding:12px"><div class="frame" style="border:0"><img src="crops/q3.png"></div></div>
+ <div class="anno" style="left:130px;top:706px"><span class="n">1</span><span class="t">题目沿用原问卷</span></div>
+ <div class="anno" style="left:450px;top:706px"><span class="n">2</span><span class="t">新增：告诉你提交后去哪</span></div>
+ <div class="arrow" style="position:absolute;left:850px;top:500px;font-size:56px">→</div>
+ <div class="card" style="position:absolute;left:930px;top:300px;width:894px;padding:12px">
+  <div class="frame" style="border:0"><img src="crops/hero.png"></div>
+  <div class="frame" style="border:0;margin-top:10px"><img src="crops/cards.png"></div>
+ </div>
+ <div class="anno" style="left:1360px;top:488px"><span class="n">3</span><span class="t">答案显示在这，可改</span></div>
+ <div class="anno" style="left:950px;top:560px"><span class="n">4</span><span class="t">推荐卡排第一</span></div>
+ <div style="position:absolute;left:96px;bottom:104px;display:flex;gap:12px">
+  <span class="pill cy">学生 → 只有想法</span><span class="pill cy">全职创作者 → 有素材</span><span class="pill cy">专业剪辑 → 已有成片</span><span class="pill">跳过 → 默认顺序</span>
+ </div>
+ <div class="pno">07</div>
+</section>
+
+<!-- 08 STEP 02 放素材 -->
+<section class="pg" style="background:var(--soft)">
+ <div class="corner"><div class="logo"><svg viewBox="0 0 24 24"><path d="M3 6h18l-6 6 6 6H3l6-6z" fill="#0b0d10"/></svg>CapCut</div><div class="sec"><b>05</b> / 05　Key screens</div></div>
+ <div style="position:absolute;left:96px;top:128px"><div class="en">Step 02 · Add media</div><div class="h1" style="margin-top:10px">素材在<span class="grad">这一步</span>进来</div></div>
+ <div class="card" style="position:absolute;left:96px;top:300px;width:1090px;padding:12px;height:640px;overflow:hidden"><img src="crops/upload_main.png" style="width:100%;border-radius:14px"></div>
+ <div class="anno" style="left:220px;top:634px"><span class="n">1</span><span class="t">读完就说：4 段 · 20s · 开头有停顿</span></div>
+ <div class="anno" style="left:280px;top:800px"><span class="n">2</span><span class="t">选想剪成什么 —— 还没开始剪</span></div>
+ <div style="position:absolute;left:1240px;top:300px;width:584px">
+  <div class="card" style="padding:24px 26px">
+   <div class="h3">3 个入口，同一步</div>
+   <div style="display:grid;gap:10px;margin-top:18px">
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-radius:14px;background:var(--soft)"><b style="font-size:19px">点「我有素材」</b><span class="pill cy" style="padding:4px 12px;font-size:15px">放素材</span></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-radius:14px;background:var(--soft)"><b style="font-size:19px">输入框点 ＋</b><span class="pill cy" style="padding:4px 12px;font-size:15px">放素材</span></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-radius:14px;background:var(--soft)"><b style="font-size:19px">只写一句就发送</b><span class="pill or" style="padding:4px 12px;font-size:15px">先问要素材</span></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-radius:14px;background:var(--soft)"><b style="font-size:19px">只有想法</b><span class="pill" style="padding:4px 12px;font-size:15px">不用放</span></div>
+   </div>
+  </div>
+  <div class="card" style="padding:10px;margin-top:18px"><div class="frame" style="border:0"><img src="crops/hero_clips.png"></div><div class="p" style="padding:8px 6px 2px;font-size:16px">回首页：素材挂在输入框上，预演条亮起</div></div>
+ </div>
+ <div class="pno">08</div>
+</section>
+
+<!-- 09 STEP 03 方案卡 -->
+<section class="pg">
+ <div class="corner"><div class="logo"><svg viewBox="0 0 24 24"><path d="M3 6h18l-6 6 6 6H3l6-6z" fill="#0b0d10"/></svg>CapCut</div><div class="sec"><b>05</b> / 05　Key screens</div></div>
+ <div style="position:absolute;left:96px;top:128px"><div class="en">Step 03 · Plan card</div><div class="h1" style="margin-top:10px">先看方案，<span class="grad">确认一次</span>才开始</div></div>
+ <div class="card" style="position:absolute;left:96px;top:300px;width:720px;padding:10px;height:680px;overflow:hidden"><img src="crops/plan_main.png" style="width:100%;border-radius:16px"></div>
+ <div class="anno" style="left:560px;top:330px"><span class="n">1</span><span class="t">分镜每格可换</span></div>
+ <div class="anno" style="left:620px;top:520px"><span class="n">2</span><span class="t">动作可勾，标价</span></div>
+ <div style="position:absolute;left:860px;top:300px;width:964px">
+  <div style="display:grid;grid-template-columns:330px 1fr;gap:26px;align-items:center">
+   <div class="card" style="padding:12px"><div class="frame" style="border:0"><img src="crops/plan_cost.png"></div></div>
+   <div><span class="num">3</span><div class="h3" style="margin-top:16px;font-size:34px">花多少、多长、<br>能不能退</div><div class="p" style="margin-top:10px">右上角只有「升级」，没有余额<br>—— 所以消耗写在确认之前</div></div>
+  </div>
+  <div class="soft" style="margin-top:26px;padding:24px 28px;background:#fff7f2">
+   <div style="display:flex;align-items:center;gap:12px"><span class="pill or">素材不够</span><span class="h3">还差 2 秒 → 给 3 个补法</span></div>
+   <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px">
+    <div class="card" style="padding:14px 16px;border-color:#f5e3d9"><b style="font-size:20px">缩短</b><div class="p" style="font-size:15px">0 积分</div></div>
+    <div class="card" style="padding:14px 16px;border-color:#f5e3d9"><b style="font-size:20px">放慢一镜</b><div class="p" style="font-size:15px">0 积分</div></div>
+    <div class="card" style="padding:14px 16px;border-color:#f5e3d9"><b style="font-size:20px">生成补镜</b><div class="p" style="font-size:15px;color:var(--deep);font-weight:700">+4 积分</div></div>
    </div>
   </div>
  </div>
- <div class="pn">09</div>
+ <div class="pno">09</div>
 </section>
 
-<!-- 10 执行 + 采纳 -->
-<section class="pg" style="background:var(--bg)">
- <div class="hd"><h2>04–05 看它剪，逐条采纳</h2><div class="nav">01 现状 · 02 竞品 · 03 策略 · 04 流程 · <b>05 关键页</b></div></div>
- <div style="position:absolute;left:110px;top:200px;width:840px">
-  <div class="shot"><img src="crops/run_fail.png"></div>
-  <div style="display:flex;gap:14px;margin-top:24px">
-   <span class="tag dark">暂停 · 已完成的保留</span><span class="tag dark">失败 · 只退这一步</span><span class="tag dark">撤销 · 依赖项重算</span>
+<!-- 10 STEP 04-05 -->
+<section class="pg" style="background:var(--soft)">
+ <div class="corner"><div class="logo"><svg viewBox="0 0 24 24"><path d="M3 6h18l-6 6 6 6H3l6-6z" fill="#0b0d10"/></svg>CapCut</div><div class="sec"><b>05</b> / 05　Key screens</div></div>
+ <div style="position:absolute;left:96px;top:128px"><div class="en">Step 04 – 05 · Run &amp; review</div><div class="h1" style="margin-top:10px">看它剪，<span class="grad">逐条采纳</span></div></div>
+ <div style="position:absolute;left:96px;top:300px;width:760px">
+  <div class="card" style="padding:10px"><img src="crops/run_caps.png" style="width:100%;border-radius:14px"></div>
+  <div class="card" style="padding:10px;margin-top:14px"><img src="crops/run_tl.png" style="width:100%;border-radius:14px"></div>
+  <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
+   <span class="pill">暂停 · 已完成保留</span><span class="pill or">失败 · 只退这一步</span><span class="pill">撤销 · 依赖项重算</span>
+  </div>
+  <div class="anno" style="position:relative;margin-top:18px"><span class="n">1</span><span class="t">每一步都能撤，失败只退一步</span></div>
+ </div>
+ <div style="position:absolute;left:900px;top:300px;width:924px">
+  <div style="display:grid;grid-template-columns:1fr 372px;gap:16px;align-items:start">
+   <div>
+    <div class="card" style="padding:10px"><img src="crops/review_keep2.png" style="width:100%;border-radius:14px"></div>
+    <div class="card" style="padding:10px;margin-top:14px;display:flex;align-items:center;gap:16px"><img src="crops/review_phone.png" style="height:230px;border-radius:14px"><div><div class="anno" style="position:static"><span class="n">2</span><span class="t">拖动对照原片</span></div><div class="p" style="margin-top:12px;padding-left:4px">原片 / AI 草稿<br>分割线左右拖</div></div></div>
+   </div>
+   <div>
+    <div class="card" style="padding:10px"><img src="crops/review_aside.png" style="width:100%;border-radius:14px"></div>
+    <div style="margin-top:14px"><div class="anno" style="position:static"><span class="n">3</span><span class="t">语音只做微调</span></div><div class="p" style="margin-top:10px;padding-left:4px">有画面做参照才出现，每句可撤销</div></div>
+   </div>
   </div>
  </div>
- <div style="position:absolute;left:1010px;top:200px;width:800px">
-  <div class="shot"><img src="crops/review_stage.png" style="height:420px;object-fit:cover;object-position:top"></div>
-  <div style="display:flex;gap:20px;margin-top:22px;align-items:flex-start">
-   <div class="shot" style="width:470px;flex:none"><img src="crops/review_keep.png" style="height:250px;object-fit:cover;object-position:top"></div>
-   <div class="shot" style="flex:1"><img src="crops/review_voice_on.png" style="height:250px;object-fit:cover;object-position:top"></div>
-  </div>
- </div>
- <div class="callout" style="left:1360px;top:180px"><span class="dot">1</span><span class="lb">拖动对照原片</span></div>
- <div class="callout" style="left:1060px;top:832px"><span class="dot">2</span><span class="lb">已删的能找回</span></div>
- <div class="callout" style="left:1540px;top:832px"><span class="dot">3</span><span class="lb">语音只做微调</span></div>
- <div class="ft">原型：素材为生成图，未接入真实生成与扣费 · 三种处境的分类待可用性测试验证</div>
- <div class="pn">10</div>
+ <div class="foot">原型 · 素材为生成图，未接入真实生成与扣费</div><div class="pno">10</div>
 </section>
 
 </body>

@@ -293,12 +293,27 @@ const HOT=[
 ];
 const CHIPS=['社群媒體','免費特效','比賽日','產品特效','人像特效','特效','海報','品牌宣傳','照片','齋戒月','電影攝影'];
 const INSP=['clip-01-sunset.jpg','clip-02-street.jpg','tpl-weekend.jpg','clip-04-ocean.jpg','tpl-golden.jpg','tpl-city.jpg','clip-03-cafe.jpg','tpl-cafe.jpg','src-center.jpg','tpl-golden.jpg'];
+const INSP_SCHOOL=['tpl-cafe.jpg','clip-03-cafe.jpg','tpl-weekend.jpg','clip-04-ocean.jpg','tpl-golden.jpg'];
+const INSP_SOCIAL=['tpl-city.jpg','clip-02-street.jpg','preview-vertical.jpg','clip-01-sunset.jpg','tpl-golden.jpg'];
+const insp=()=>{const g=S.goal;if(g==2||g==4)return INSP_SCHOOL;if(g==3||g==5||g==6||g==7)return INSP_SOCIAL;return INSP};
 
 const ROLES=['個人使用者','學生','全職社群媒體創作者','專業影片編輯或平面設計師','影片或照片編輯老師','小企業主','創意工作者','創意代理商工作者'];
 const GOALS=['供個人使用','重建社群媒體熱門話題','學校專案','處理影片專案','增加我的社群粉絲','品牌知名度','產品推廣','其他'];
 const TYPES=['關注熱門話題','梗圖','關於音樂','關於家人朋友和親人','慶祝','日常生活影片','粉絲製作','用自拍製作'];
 const FIRST=r=>r==null?0:([1,4].includes(r)?1:[3,5,7].includes(r)?2:0);
 const order=()=>{const f=FIRST(S.role);return [f,...[0,1,2].filter(i=>i!==f)]};
+const DEFS={
+ 2:{t:'30s 校园短片',dur:30,ratio:'16:9',cap:1,tag:'學校專案'},
+ 4:{t:'30s 校园短片',dur:30,ratio:'16:9',cap:1,tag:'學校專案'},
+ 3:{t:'15s 竖版 Reels',dur:15,ratio:'9:16',cap:0,tag:'社群創作'},
+ 5:{t:'15s 竖版 Reels',dur:15,ratio:'9:16',cap:0,tag:'增加粉絲'},
+ 6:{t:'15s 竖版 Reels',dur:15,ratio:'9:16',cap:0,tag:'品牌曝光'},
+ 7:{t:'15s 竖版 Reels',dur:15,ratio:'9:16',cap:0,tag:'產品推廣'},
+};
+const def=()=>S.goal!=null?DEFS[S.goal]:null;
+function applyDef(){const d=def();if(!d)return;S.target=d.dur;if(d.cap){S.ops.cap=1;S.ops.trim=1}else{S.ops.cap=0;if(S.ops.trim){} }}
+const defLine=()=>{const d=def();if(!d)return '';const r=S.types.map(t=>TYPES[t]).join('、')||'未选类型';
+ return `按你的问卷：${ROLES[S.role]||''} · ${r} → 默认 ${d.dur}s · ${d.ratio}${d.cap?' · 加字幕':''}`};
 let S={view:'survey',sv:1,role:null,goal:null,types:[],skipped0:false,clips:0,upl:[0,0,0,0],draft:'',path:null,ops:{trim:1,cap:1,music:1,ratio:1,cover:1},fix:null,target:20,have:20,
  step:0,paused:false,failed:null,skipped:{},ver:1,keep:{trim:1,cap:1,music:1,ratio:1,cover:1},voice:null,split:50,saved:false,anno:true,real:false};
 
@@ -365,11 +380,11 @@ function home(){
     <button class="send ${q?'rdy':''}" data-do="go" ${q?'':'disabled'} aria-label="预览方案">${ic(I.up).replace('<svg','<svg width="17" height="17" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"')}</button></div>
   </div>
   ${planbar()}
-  <div class="survey">${S.role==null?'还没填问卷 · 三张卡按默认顺序':`你的问卷：<b>${ROLES[S.role]} · ${S.types.map(t=>TYPES[t]).join('、')||'未选类型'}</b>`}<button data-do="survey">${S.role==null?'填写':'修改'}</button></div>
+  <div class="survey">${S.role==null?'还没填问卷 · 先按通用默认':`你的问卷：<b>${ROLES[S.role]} · ${S.types.map(t=>TYPES[t]).join('、')||'未选类型'}</b>`}<button data-do="survey">${S.role==null?'填写':'修改'}</button></div>
  </div>
 
  <section class="sec"><div class="hd"><h2>从你手上有的东西开始</h2><small>卡片里是示例效果，不是你的文件</small></div>
-  <div class="cards">${order().map((i,pos)=>{const p=PATHS[i];return `<button class="pcard ${S.path===i?'sel':''}" data-do="path:${i}">${pos===0&&S.role!=null?'<span class="newtag">按你的问卷推荐</span>':''}
+  <div class="cards">${order().map((i,pos)=>{const p=PATHS[i];return `<button class="pcard ${S.path===i?'sel':''}" data-do="path:${i}">${pos===0&&S.role!=null?'<span class="newtag">按你的问卷排前</span>':''}
    <div class="trio"><div><img src="${A+p.img[0]}" alt="${p.t} 原素材"><span class="tag">示例 · 原素材</span></div>
    <div class="mid"><img src="${A+p.img[1]}" alt="处理中"><span class="tag">处理后</span></div>
    <div><img src="${A+p.img[2]}" alt="成片"><span class="tag">成片</span></div></div>
@@ -384,7 +399,7 @@ function home(){
 
  <section class="sec"><div class="hd"><h2>靈感</h2><small>个性化排序未验证</small></div>
   <div class="chips">${CHIPS.map((c,i)=>`<span class="${i==0?'sel':''}">${c}</span>`).join('')}</div>
-  <div class="insp">${INSP.map(f=>`<img src="${A+f}" alt="灵感">`).join('')}</div>
+  <div class="insp">${insp().map(f=>`<img src="${A+f}" alt="灵感">`).join('')}</div>
  </section>
  <div class="foot">改版只在首屏中央区域：标题、输入框、预演条、三张处境卡。左侧栏、顶栏、熱門功能、靈感保持真实 CapCut 结构。<br>素材为生成图片，仅用于演示；真实截图取自 2026-12-20 CapCut Web 首页与新人问卷。</div>
  </main>`}
@@ -398,7 +413,7 @@ function survey(){
   <div class="prog"><span>${st}/3</span><i><b style="width:${st/3*100}%"></b></i></div>
   <h2>${Q[1]}</h2><p class="sm">您的意見有助於我們為您提供個人化體驗 · ${Q[2]}</p>
   <div class="opts">${Q[0].map((o,i)=>`<button class="opt ${sel(i)?'on':''}" data-do="svpick:${i}"><span class="dot"></span>${o}</button>`).join('')}</div>
-  ${st==3&&S.role!=null?`<div class="why"><img src="${A+f.img[2]}" alt=""><div><b>改版新增：</b>提交后，首页第一张卡会是「${f.t}」。<br>问卷答案不再只存起来，而是决定你从哪开始。</div></div>`:''}
+  ${st==3&&S.role!=null?`<div class="why"><img src="${A+f.img[2]}" alt=""><div><b>改版新增：</b>提交后，方案会自动带上你问卷里的默认值。<br>问卷答案不再只存起来，而是变成每次剪辑的起点。</div></div>`:''}
   <div class="ft"><button class="btn ln" data-do="svback" ${st==1?'disabled':''}>上一步</button>
    <button class="btn pri" data-do="svnext" ${can?'':'disabled'}>${st==3?'提交':'下一步'}</button></div>
  </div></div>`}
@@ -433,6 +448,7 @@ function upload(){
  </aside></div></main>`}
 
 const crumb=t=>`<div class="crumb"><button data-do="home">首頁</button><span>›</span><span>${t}</span></div>`;
+function defbadge(){const d=def();if(!d)return '';return `<div class="survey" style="margin:4px 0 0;justify-content:flex-start"><b>${defLine()}</b></div>`}
 const steps=n=>`<div class="steps">${['1 填问卷','2 放素材','3 看方案','4 看它剪','5 逐条采纳'].map((s,i)=>`<span class="${i==n?'on':i<n?'done':''}">${s}</span>`).join('')}</div>`;
 
 function plan(){
@@ -441,6 +457,7 @@ function plan(){
  return `<main>${crumb('預覽方案')}${steps(2)}
  <div class="bar wrap" style="margin-bottom:12px"><h2>先看方案，確認後才開始</h2>
   <span class="sm">目標 ${S.target}s · 素材原長 ${S.have}s · 去停頓後 ${S.have-2}s · 預計成片 ${d}s · 約 ${c} 積分</span></div>
+ ${defbadge()}
  <div class="grid2"><div>
   <div class="panel"><h3>分鏡順序</h3><p class="sm" style="margin:4px 0 12px">Agent 建議的 20 秒順序，每格可單獨換掉</p>
    <div class="strip">${SHOTS.map(s=>`<div class="shot"><img src="${A+s.img}" alt="${s.t}"><span class="n">${s.id}</span><div class="d"><h3>${s.t}</h3><small>${s.d}</small></div></div>`).join('')}</div>
@@ -598,7 +615,7 @@ function evidence(){
  </div></div>`}
 
 const ANNO={
- survey:['新人问卷','问卷题目沿用 CapCut 原样。改版只加一件事：第 3 步告诉用户「提交后首页从哪开始」，答案真的被用上。'],
+ survey:['新人问卷','问卷题目沿用 CapCut 原样。改版只加一件事：第 3 步告诉用户「提交后方案会带上默认值」，答案真的被用上。'],
  upload:['放入素材','素材在这里进来：点「我有素材」、点输入框 ＋，或只写一句话就发送时都会到这一步。','上传不扣积分；Agent 读完素材才算得出时长、停顿和缺口。'],
  home:['首页','改版只動中央：任務問句取代模型促銷標題；輸入框下加「預演條」，邊打字邊顯示會做的動作和預計消耗；三張處境卡按問卷答案排默認順序。','左側欄、頂欄、熱門功能、靈感保持真實 CapCut 結構，沒有推翻現有框架。'],
  plan:['方案卡','Agent 不直接出片，先給一份可勾選的方案：分鏡順序、5 個動作、時長、消耗、素材數。','對應 Firefly Quick Cut「先設條件再生成初稿」和 Wisecut「執行前顯示預計點數」。'],
@@ -627,7 +644,7 @@ function render(){
  const sp=$('#split');if(sp)sp.addEventListener('input',e=>{S.split=+e.target.value;render()});
  const vt=$('#vtext');if(vt)vt.addEventListener('input',e=>{S.voice=e.target.value});
 }
-function go(){if(!S.clips){S.view='upload';render();toast('先放素材，Agent 读完才能算方案；只有想法可回首页选第二张卡');return}S.view='plan';S.fix=null;render()}
+function go(){if(!S.clips){S.view='upload';render();toast('先放素材，Agent 读完才能算方案；只有想法可回首页选第二张卡');return}applyDef();S.view='plan';S.fix=null;render()}
 function tick(){clearInterval(timer);timer=setInterval(()=>{const t=STEPS().length;if(S.step<t&&!S.paused&&!S.failed){S.step++;render()}else clearInterval(timer)},1500)}
 function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
 
@@ -642,16 +659,16 @@ document.addEventListener('click',e=>{
  else if(k==='home'||k==='nav'){clearInterval(timer);S.view='home';S.ov=false;render()}
  else if(k==='fresh'){clearInterval(timer);S.view='home';S.draft='';render();toast('新建：左側固定入口保留，熟手不必經過 Agent')}
  else if(k==='go'){go()}
- else if(k==='path'){S.path=+v;const p=PATHS[+v];if(p.k==='clips'){if(S.clips){S.view='plan';S.fix=null;render()}else{S.view='upload';render()}}else if(p.k==='idea'){S.view='idea';render()}else{S.view='quick';render()}}
+ else if(k==='path'){S.path=+v;const p=PATHS[+v];if(p.k==='clips'){if(S.clips){applyDef();S.view='plan';S.fix=null;render()}else{S.view='upload';render()}}else if(p.k==='idea'){S.view='idea';render()}else{S.view='quick';render()}}
  else if(k==='sample0'){S.draft='把 4 段旅行素材剪成 20 秒短片';S.view='plan';S.fix=null;render();toast('已帶入示例素材')}
  else if(k==='survey'){S.view='survey';S.sv=1;render()}
  else if(k==='svpick'){const i=+v;if(S.sv==1)S.role=i;else if(S.sv==2)S.goal=i;else{S.types=S.types.includes(i)?S.types.filter(x=>x!==i):[...S.types,i]}render()}
- else if(k==='svnext'){if(S.sv<3){S.sv++;render()}else{S.view='home';render();toast('首页已按问卷排序：'+PATHS[FIRST(S.role)].t+' 排在第一')}}
+ else if(k==='svnext'){if(S.sv<3){S.sv++;render()}else{S.view='home';render();toast('已按问卷应用默认：'+(def()?def().t:'通用'))}}
  else if(k==='svback'){S.sv=Math.max(1,S.sv-1);render()}
- else if(k==='svskip'){S.view='home';render();toast('已跳过问卷，三张卡按默认顺序')}
+ else if(k==='svskip'){S.view='home';render();toast('已跳过问卷，方案用通用默认')}
  else if(k==='upload'){S.view='upload';render()}
  else if(k==='pickfiles'){let i=0;const stepUp=()=>{if(i>=4){S.clips=4;render();return}S.upl[i]=Math.min(100,S.upl[i]+50);render();if(S.upl[i]>=100)i++;setTimeout(stepUp,220)};stepUp()}
- else if(k==='intent'){S.draft=b.dataset.do.slice(7);S.view='plan';S.fix=null;render()}
+ else if(k==='intent'){S.draft=b.dataset.do.slice(7);applyDef();S.view='plan';S.fix=null;render()}
  else if(k==='op'){S.ops[v]=S.ops[v]?0:1;if(!S.ops.trim){S.ops.cap=0;S.ops.music=0}render()}
  else if(k==='fix'){S.fix=v==='clear'?null:v;render()}
  else if(k==='run'){S.view='run';S.step=0;S.paused=false;S.failed=null;S.skipped={};render();tick()}

@@ -315,7 +315,7 @@ const def=()=>S.goal!=null?DEFS[S.goal]:null;
 function applyDef(){const d=def();if(!d)return;S.target=d.dur;if(d.cap){S.ops.cap=1;S.ops.trim=1}else{S.ops.cap=0;if(S.ops.trim){} }}
 const defLine=()=>{const d=def();if(!d)return '';const r=S.types.map(t=>TYPES[t]).join('、')||'未选类型';
  return `按你的问卷：${ROLES[S.role]||''} · ${r} → 默认 ${d.dur}s · ${d.ratio}${d.cap?' · 加字幕':''}`};
-let S={view:'survey',sv:1,role:null,goal:null,types:[],skipped0:false,clips:0,upl:[0,0,0,0],draft:'',path:null,ops:{trim:1,cap:1,music:1,ratio:1,cover:1},fix:null,target:20,have:20,
+let S={view:'survey',onboarded:false,sv:1,role:null,goal:null,types:[],skipped0:false,clips:0,upl:[0,0,0,0],draft:'',path:null,ops:{trim:1,cap:1,music:1,ratio:1,cover:1},fix:null,target:20,have:20,
  step:0,paused:false,failed:null,skipped:{},ver:1,keep:{trim:1,cap:1,music:1,ratio:1,cover:1},voice:null,split:50,saved:false,anno:true,real:false};
 
 const $=s=>document.querySelector(s);
@@ -381,17 +381,17 @@ function home(){
     <button class="send ${q?'rdy':''}" data-do="go" ${q?'':'disabled'} aria-label="预览方案">${ic(I.up).replace('<svg','<svg width="17" height="17" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"')}</button></div>
   </div>
   ${planbar()}
-  <div class="survey">${S.role==null?'还没填问卷 · 先按通用默认':`你的问卷：<b>${ROLES[S.role]} · ${S.types.map(t=>TYPES[t]).join('、')||'未选类型'}</b>`}<button data-do="survey">${S.role==null?'填写':'修改'}</button></div>
+  <div class="survey">${S.role==null?'还没填问卷 · 先按通用默认':`你的偏好：<b>${ROLES[S.role]} · ${S.types.map(t=>TYPES[t]).join('、')||'未选类型'}</b>`}<button data-do="survey">${S.role==null?'填写':'修改'}</button></div>
  </div>
 
  <section class="sec"><div class="hd"><h2>从你手上有的东西开始</h2><small>卡片里是示例效果，不是你的文件</small></div>
-  <div class="cards">${order().map((i,pos)=>{const p=PATHS[i];return `<button class="pcard ${S.path===i?'sel':''}" data-do="path:${i}">${pos===0&&S.role!=null?'<span class="newtag">按你的问卷排前</span>':''}
+  <div class="cards">${PATHS.map((p,i)=>`<button class="pcard ${S.path===i?'sel':''}" data-do="path:${i}">
    <div class="trio"><div><img src="${A+p.img[0]}" alt="${p.t} 原素材"><span class="tag">示例 · 原素材</span></div>
    <div class="mid"><img src="${A+p.img[1]}" alt="处理中"><span class="tag">处理后</span></div>
    <div><img src="${A+p.img[2]}" alt="成片"><span class="tag">成片</span></div></div>
    <div class="bd"><h3>${p.t}</h3><p class="sm">${p.h}</p>
    <div class="meta">${p.m.map(m=>`<span>${m}</span>`).join('')}</div>
-   <div class="go">${p.btn} →</div></div></button>`}).join('')}</div>
+   <div class="go">${p.btn} →</div></div></button>`).join('')}</div>
  </section>
 
  <section class="sec"><div class="hd"><h2>熱門功能</h2><small>查看全部 ›</small></div>
@@ -410,12 +410,12 @@ function survey(){
  const can=st==1?S.role!=null:st==2?S.goal!=null:S.types.length>0;
  const f=PATHS[FIRST(S.role)];
  return `<div class="sv"><div class="svc">
-  <button class="skip" data-do="svskip">跳過</button>
-  <div class="prog"><span>${st}/3</span><i><b style="width:${st/3*100}%"></b></i></div>
+  ${S.onboarded?'':'<button class="skip" data-do="svskip">跳過</button>'}
+  ${S.onboarded?'<div class="prog"><span>修改偏好</span></div>':`<div class="prog"><span>${st}/3</span><i><b style="width:${st/3*100}%"></b></i></div>`}
   <h2>${Q[1]}</h2><p class="sm">您的意見有助於我們為您提供個人化體驗 · ${Q[2]}</p>
   <div class="opts">${Q[0].map((o,i)=>`<button class="opt ${sel(i)?'on':''}" data-do="svpick:${i}"><span class="dot"></span>${o}</button>`).join('')}</div>
   <div class="ft"><button class="btn ln" data-do="svback" ${st==1?'disabled':''}>上一步</button>
-   <button class="btn pri" data-do="svnext" ${can?'':'disabled'}>${st==3?'提交':'下一步'}</button></div>
+   <button class="btn pri" data-do="svnext" ${can?'':'disabled'}>${st==3?(S.onboarded?'保存':'提交'):'下一步'}</button></div>
  </div></div>`}
 
 function upload(){
@@ -632,14 +632,15 @@ let timer=null;
 function render(){
  document.body.classList.toggle('noanno',!S.anno);
  let body='';
- if(S.view==='home'||S.view==='survey')body=home();
+ if(S.view==='home'||(S.view==='survey'&&S.onboarded))body=home();
  else if(S.view==='upload')body=upload();
  else if(S.view==='plan')body=plan();
  else if(S.view==='run')body=run();
  else if(S.view==='review')body=review();
  else if(S.view==='idea')body=idea();
  else if(S.view==='quick')body=quick();
- $('#app').innerHTML=chrome()+`<div class="shell">${side()}<div>${topbar()}${body}</div></div>`+(S.view==='survey'?survey():'')+anno()+(S.ov?evidence():'');
+ const shell=S.view==='survey'&&!S.onboarded?'':`<div class="shell">${side()}<div>${topbar()}${body}</div></div>`;
+ $('#app').innerHTML=chrome()+shell+(S.view==='survey'?survey():'')+anno()+(S.ov?evidence():'');
  const d=$('#draft');if(d){d.addEventListener('input',e=>{S.draft=e.target.value;const p=document.querySelector('.planbar');const q=S.draft.trim();if(p)p.outerHTML=planbar();const b=document.querySelector('.send');if(b){b.classList.toggle('rdy',!!q);b.disabled=!q}});d.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();if(S.draft.trim())go()}})}
  const sp=$('#split');if(sp)sp.addEventListener('input',e=>{S.split=+e.target.value;render()});
  const vt=$('#vtext');if(vt)vt.addEventListener('input',e=>{S.voice=e.target.value});
@@ -655,7 +656,7 @@ document.addEventListener('click',e=>{
  else if(k==='evidence'){S.ov=true;render()}
  else if(k==='close'){S.ov=false;render()}
  else if(k==='pin'){const p=PINS[+v];$('#pinbox').innerHTML=`<div class="alert" style="border-color:#a8e6f6;background:var(--wash);margin-top:0"><div class="t" style="color:var(--deep)">${p.n}. ${p.t}</div><p class="sm" style="margin-top:4px">${p.d}</p></div>`}
- else if(k==='reset'){clearInterval(timer);S={...S,view:'survey',sv:1,role:null,goal:null,types:[],clips:0,upl:[0,0,0,0],draft:'',path:null,ops:{trim:1,cap:1,music:1,ratio:1,cover:1},fix:null,step:0,paused:false,failed:null,skipped:{},ver:1,keep:{trim:1,cap:1,music:1,ratio:1,cover:1},voice:null,split:50,saved:false,ov:false};render()}
+ else if(k==='reset'){clearInterval(timer);S={...S,view:'survey',onboarded:false,sv:1,role:null,goal:null,types:[],clips:0,upl:[0,0,0,0],draft:'',path:null,ops:{trim:1,cap:1,music:1,ratio:1,cover:1},fix:null,step:0,paused:false,failed:null,skipped:{},ver:1,keep:{trim:1,cap:1,music:1,ratio:1,cover:1},voice:null,split:50,saved:false,ov:false};render()}
  else if(k==='home'||k==='nav'){clearInterval(timer);S.view='home';S.ov=false;render()}
  else if(k==='fresh'){clearInterval(timer);S.view='home';S.draft='';render();toast('新建：左側固定入口保留，熟手不必經過 Agent')}
  else if(k==='go'){go()}
@@ -663,9 +664,9 @@ document.addEventListener('click',e=>{
  else if(k==='sample0'){S.draft='把 4 段旅行素材剪成 20 秒短片';S.view='plan';S.fix=null;render();toast('已帶入示例素材')}
  else if(k==='survey'){S.view='survey';S.sv=1;render()}
  else if(k==='svpick'){const i=+v;if(S.sv==1)S.role=i;else if(S.sv==2)S.goal=i;else{S.types=S.types.includes(i)?S.types.filter(x=>x!==i):[...S.types,i]}render()}
- else if(k==='svnext'){if(S.sv<3){S.sv++;render()}else{S.view='home';render();toast('已按问卷应用默认：'+(def()?def().t:'通用'))}}
+ else if(k==='svnext'){if(S.sv<3){S.sv++;render()}else{S.onboarded=true;S.view='home';render();toast('已按问卷应用默认：'+(def()?def().t:'通用'))}}
  else if(k==='svback'){S.sv=Math.max(1,S.sv-1);render()}
- else if(k==='svskip'){S.view='home';render();toast('已跳过问卷，方案用通用默认')}
+ else if(k==='svskip'){S.onboarded=true;S.view='home';render();toast('已跳过问卷，方案用通用默认')}
  else if(k==='upload'){S.view='upload';render()}
  else if(k==='pickfiles'){let i=0;const stepUp=()=>{if(i>=4){S.clips=4;render();return}S.upl[i]=Math.min(100,S.upl[i]+50);render();if(S.upl[i]>=100)i++;setTimeout(stepUp,220)};stepUp()}
  else if(k==='intent'){S.draft=b.dataset.do.slice(7);applyDef();S.view='plan';S.fix=null;render()}

@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>先预演，再成片 · CapCut Web 首页改版 Demo</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#15191e;--dim:#5b6570;--faint:#8a939c;--hair:#e5e9ec;--bg:#f6f7f8;--card:#fff;--teal:#12d3c9;--teal2:#7fe9e2;--deep:#046660;--wash:#e6faf8;--stage:#0e1014;--warn:#b54708;--warnbg:#fff6ed;--bad:#c0392b}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","PingFang SC","Microsoft JhengHei","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+button:disabled{opacity:.42;cursor:default}
+img{display:block;max-width:100%}
+h1,h2,h3,p{margin:0}
+h1{font-size:34px;line-height:1.2;letter-spacing:-.02em}
+h2{font-size:18px;line-height:1.3}
+h3{font-size:15px;line-height:1.35}
+small,.sm{font-size:12.5px;color:var(--dim)}
+.row{display:flex;align-items:center;gap:10px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.wrap{flex-wrap:wrap}
+.dim{color:var(--dim)}
+.grow{flex:1;min-width:0}
+.ell{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* demo chrome */
+.chrome{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:8px;padding:8px 16px;background:#101317;color:#e8ecef;font-size:12.5px}
+.chrome b{font-weight:650;color:#fff}
+.chrome .sp{flex:1}
+.chrome button{padding:5px 11px;border-radius:999px;background:#1f252b;color:#cfd6dc;border:1px solid #2d353d}
+.chrome button:hover{background:#2a323a;color:#fff}
+.chrome button.on{background:var(--teal);color:#05221f;border-color:transparent;font-weight:650}
+.chrome .hint{color:#8b959e}
+
+/* shell */
+.shell{display:grid;grid-template-columns:232px 1fr;min-height:calc(100vh - 41px)}
+.side{background:var(--card);border-right:1px solid var(--hair);padding:16px 12px;display:flex;flex-direction:column;gap:4px;position:sticky;top:41px;height:calc(100vh - 41px);overflow:auto}
+.logo{display:flex;align-items:center;gap:8px;font-size:19px;font-weight:700;padding:4px 8px 14px}
+.logo svg{width:26px;height:26px}
+.btnnew{background:linear-gradient(90deg,#7fe9e2,#12d3c9);border-radius:12px;padding:12px 14px;font-weight:650;display:flex;align-items:center;gap:10px}
+.nav{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;color:#2b3238;width:100%}
+.nav:hover{background:var(--bg)}
+.nav.sel{background:#eef1f3;font-weight:650}
+.nav svg{width:19px;height:19px;flex:none;stroke:#2b3238;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.nav .spark{margin-left:-3px}
+.grp{font-size:12px;color:var(--faint);padding:16px 12px 6px}
+.side .tail{margin-top:auto;border:1px solid var(--hair);border-radius:12px;padding:11px 12px;display:flex;align-items:center;gap:10px;font-size:14.5px}
+.side .tail svg{width:19px;height:19px;flex:none;stroke:#2b3238;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+.top{display:flex;align-items:center;justify-content:flex-end;gap:16px;padding:12px 22px;background:var(--card);border-bottom:1px solid var(--hair);position:sticky;top:41px;z-index:40}
+.up{background:linear-gradient(90deg,#9fd8ff,#c9b6ff);color:#23324a;font-weight:650;font-size:12.5px;padding:6px 14px;border-radius:9px}
+.top svg{width:20px;height:20px;stroke:#2b3238;fill:none;stroke-width:1.7}
+.bell{position:relative}
+.bell i{position:absolute;top:-4px;right:-5px;background:#f2553d;color:#fff;font-style:normal;font-size:10px;font-weight:700;width:16px;height:16px;border-radius:50%;display:grid;place-items:center}
+.av{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#7c5cff,#b06cff)}
+
+main{padding:26px 30px 60px;max-width:1160px}
+.eyebrow{font-size:12.5px;color:var(--dim);font-style:italic;margin-bottom:6px}
+.hero{text-align:center;padding:18px 0 6px}
+.tabs{display:inline-flex;background:#eef1f3;border-radius:999px;padding:4px;margin:16px 0 14px}
+.tabs span{padding:6px 16px;border-radius:999px;font-size:13.5px;display:flex;align-items:center;gap:6px;color:var(--dim)}
+.tabs span.sel{background:#fff;color:var(--ink);font-weight:650;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.box{background:var(--card);border:1px solid var(--hair);border-radius:16px;padding:14px 16px;box-shadow:0 2px 10px rgba(16,24,32,.04)}
+.box textarea{width:100%;border:0;outline:0;resize:none;font:inherit;min-height:44px;background:transparent}
+.box .tools{display:flex;align-items:center;gap:16px;padding-top:8px;color:#2b3238;font-size:13.5px}
+.box .tools .chip{display:flex;align-items:center;gap:6px}
+.box .send{margin-left:auto;width:34px;height:34px;border-radius:50%;background:#d5dbe0;display:grid;place-items:center}
+.box .send.rdy{background:#2b3238;color:#fff}
+.planbar{margin:10px auto 0;max-width:720px;display:flex;align-items:center;gap:8px;justify-content:center;flex-wrap:wrap;font-size:12.5px;color:var(--dim);min-height:28px}
+.planbar .pill{background:var(--wash);color:var(--deep);padding:4px 10px;border-radius:999px;font-weight:600;opacity:.35;transition:opacity .25s,background .25s}
+.planbar .pill.on{opacity:1}
+.planbar .cost{background:#fff;border:1px solid var(--hair);color:var(--ink);padding:4px 10px;border-radius:999px;font-weight:650}
+.survey{margin:18px auto 0;max-width:720px;display:flex;align-items:center;gap:8px;justify-content:center;font-size:12.5px;color:var(--dim)}
+.survey b{color:var(--ink);font-weight:600}
+.survey button{color:var(--deep);text-decoration:underline}
+
+.sec{margin-top:34px}
+.sec .hd{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:14px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pcard{background:var(--card);border:1px solid var(--hair);border-radius:16px;overflow:hidden;text-align:left;transition:box-shadow .18s,transform .18s,border-color .18s}
+.pcard:hover{box-shadow:0 8px 24px rgba(16,24,32,.10);transform:translateY(-2px);border-color:#cfd6dc}
+.pcard.sel{border-color:var(--teal);box-shadow:0 0 0 3px rgba(18,211,201,.18)}
+.trio{display:grid;grid-template-columns:1fr 1fr .78fr;gap:2px;height:150px;background:#fff}
+.trio div{position:relative;overflow:hidden;background:#111}
+.trio img{width:100%;height:100%;object-fit:cover}
+.trio .tag{position:absolute;left:6px;bottom:6px;background:rgba(0,0,0,.62);color:#fff;font-size:10.5px;padding:2px 7px;border-radius:999px}
+.trio .mid img{filter:saturate(1.35) contrast(1.08)}
+.pcard .bd{padding:14px 16px 16px}
+.pcard .bd h3{margin-bottom:4px}
+.pcard .meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.pcard .meta span{font-size:11.5px;background:var(--bg);color:var(--dim);padding:3px 8px;border-radius:6px}
+.pcard .go{margin-top:12px;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:650;color:var(--deep)}
+
+.hot{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.hot .h{background:var(--card);border:1px solid var(--hair);border-radius:14px;overflow:hidden}
+.hot .h .im{height:112px;background:#fbfcfd;position:relative;overflow:hidden}
+.hot .h .im img{width:100%;height:100%;object-fit:contain}
+.hot .h .im .camp{position:absolute;inset:0;background:linear-gradient(135deg,#1f6feb,#12d3c9);color:#fff;font-size:11.5px;font-weight:650;display:grid;place-items:center;text-align:center;padding:8px}
+.hot .h .tx{padding:10px 12px 12px}
+.hot .h .tx small{display:block;margin-top:2px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chips span{font-size:12.5px;padding:6px 13px;border-radius:999px;background:#eef1f3;color:#2b3238}
+.chips span.sel{background:var(--wash);color:var(--deep);font-weight:650}
+.insp{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.insp img{height:132px;width:100%;object-fit:cover;border-radius:12px}
+
+/* screens */
+.crumb{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--dim);margin-bottom:14px}
+.crumb button{color:var(--deep);font-weight:600}
+.steps{display:flex;gap:6px;margin-bottom:18px}
+.steps span{font-size:12px;padding:5px 12px;border-radius:999px;background:#eef1f3;color:var(--dim)}
+.steps span.on{background:var(--ink);color:#fff;font-weight:650}
+.steps span.done{background:var(--wash);color:var(--deep)}
+.panel{background:var(--card);border:1px solid var(--hair);border-radius:16px;padding:18px 20px}
+.panel+.panel{margin-top:14px}
+.grid2{display:grid;grid-template-columns:1fr 300px;gap:16px;align-items:start}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.shot{border:1px solid var(--hair);border-radius:12px;overflow:hidden;background:var(--card);position:relative}
+.shot img{width:100%;height:92px;object-fit:cover}
+.shot .n{position:absolute;left:6px;top:6px;background:rgba(0,0,0,.62);color:#fff;font-size:10.5px;padding:1px 7px;border-radius:999px}
+.shot .d{padding:8px 10px 10px}
+.shot .d small{display:block}
+.ops{margin-top:14px;border-top:1px solid var(--hair);padding-top:12px;display:grid;gap:8px}
+.op{display:flex;align-items:center;gap:10px;padding:9px 12px;border:1px solid var(--hair);border-radius:10px;background:var(--card)}
+.op.off{opacity:.5;background:var(--bg)}
+.op .ck{width:18px;height:18px;border-radius:5px;border:1.6px solid #b6bec6;display:grid;place-items:center;flex:none;font-size:11px;color:#fff}
+.op.on .ck{background:var(--deep);border-color:var(--deep)}
+.op .nm{font-weight:600}
+.op .ds{color:var(--dim);font-size:12.5px}
+.op .cost{margin-left:auto;font-size:12px;color:var(--dim);white-space:nowrap}
+.kv{display:grid;gap:10px}
+.kv .r{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13px}
+.kv .r b{font-weight:650}
+.alert{border:1px solid #f3d2b3;background:var(--warnbg);border-radius:12px;padding:12px 14px;margin-top:12px}
+.alert .t{font-weight:650;color:var(--warn);font-size:13.5px}
+.fixes{display:grid;gap:8px;margin-top:10px}
+.fix{border:1px solid var(--hair);background:#fff;border-radius:10px;padding:9px 12px;display:flex;align-items:center;gap:10px;font-size:13px}
+.fix:hover{border-color:var(--teal)}
+.fix.sel{border-color:var(--teal);background:var(--wash)}
+.fix .c{margin-left:auto;font-size:12px;color:var(--dim)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 16px;border-radius:10px;font-size:13.5px;font-weight:600;border:1px solid transparent}
+.btn.pri{background:var(--ink);color:#fff}
+.btn.pri:hover{background:#313940}
+.btn.sec{background:var(--bg);color:var(--ink)}
+.btn.sec:hover{background:#e9eef0}
+.btn.ln{background:#fff;border-color:var(--hair)}
+.btn.ln:hover{border-color:#c3cbd2}
+.btn.dg{background:#fff;border-color:#f0c2bd;color:var(--bad)}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+
+/* run */
+.tl{background:var(--stage);border-radius:14px;padding:14px 16px;color:#dfe5ea}
+.tl .tracks{display:grid;gap:6px;margin-top:10px}
+.trk{display:flex;gap:3px;height:44px;align-items:stretch}
+.trk .seg{position:relative;border-radius:5px;overflow:hidden;background:#22272d;transition:flex .5s ease,opacity .3s}
+.trk .seg img{width:100%;height:100%;object-fit:cover;opacity:.55}
+.trk .seg.done img{opacity:1}
+.trk .seg .lb{position:absolute;left:5px;bottom:3px;font-size:10px;color:#fff;background:rgba(0,0,0,.55);padding:1px 5px;border-radius:4px}
+.trk.a .seg{background:#1c2b2a}
+.cap{display:flex;gap:3px;height:20px}
+.cap .c{flex:1;background:#2b3138;border-radius:3px}
+.cap .c.done{background:#3f8f89}
+.cap .c.cut{background:#3a2020;text-decoration:line-through}
+.caps{display:grid;gap:8px;margin-top:12px}
+.capsule{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;background:#1a1f24;color:#dfe5ea;font-size:13px;border:1px solid #262d34}
+.capsule .st{font-size:11.5px;padding:2px 8px;border-radius:999px;background:#2b3138;color:#9aa4ad}
+.capsule.run{border-color:#12d3c9}
+.capsule.run .st{background:#0d4f4b;color:#7fe9e2}
+.capsule.done .st{background:#16382f;color:#7fe0a8}
+.capsule.fail{border-color:#c0392b}
+.capsule.fail .st{background:#4a1d1a;color:#ff9b8f}
+.capsule.skip{opacity:.55}
+.capsule .x{margin-left:auto;display:flex;gap:8px}
+.capsule .x button{font-size:12px;padding:4px 10px;border-radius:7px;background:#262d34;color:#cfd6dc}
+.capsule .x button:hover{background:#323a43;color:#fff}
+.note{font-size:12.5px;color:var(--dim);margin-top:12px;line-height:1.6}
+.note b{color:var(--ink)}
+
+/* review */
+.stage{background:var(--stage);border-radius:14px;padding:16px;display:grid;place-items:center}
+.vwrap{position:relative;width:238px;aspect-ratio:9/16;border-radius:12px;overflow:hidden}
+.vwrap img{width:100%;height:100%;object-fit:cover}
+.vwrap .cap{position:absolute;left:10px;right:10px;bottom:14%;text-align:center;color:#fff;font-weight:700;font-size:13px;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.vwrap .cap s{opacity:.5;font-weight:500}
+.split{position:absolute;top:0;bottom:0;width:2px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.3)}
+.vwrap .lbl{position:absolute;top:8px;font-size:10.5px;background:rgba(0,0,0,.6);color:#fff;padding:2px 7px;border-radius:999px}
+.keep{display:grid;gap:8px}
+.kp{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--hair);border-radius:10px}
+.kp.off{opacity:.5;background:var(--bg)}
+.kp .ck{width:18px;height:18px;border-radius:5px;border:1.6px solid #b6bec6;display:grid;place-items:center;flex:none;font-size:11px;color:#fff}
+.kp.on .ck{background:var(--deep);border-color:var(--deep)}
+.kp .dep{font-size:11.5px;color:var(--warn);margin-left:auto}
+.voice{display:flex;gap:8px;margin-top:12px}
+.voice input{flex:1;min-width:0;border:1px solid var(--hair);border-radius:10px;padding:9px 12px;font:inherit}
+.voice .btn{white-space:nowrap;flex:none}
+.voice input:focus{outline:2px solid var(--teal);outline-offset:1px}
+.voice .mic{background:var(--bg);border:1px solid var(--hair);border-radius:10px;padding:0 12px;display:grid;place-items:center}
+.vers{display:flex;gap:8px;margin-top:10px}
+.vers button{border:1px solid var(--hair);border-radius:9px;padding:6px 12px;font-size:12.5px;background:#fff}
+.vers button.on{border-color:var(--teal);background:var(--wash);color:var(--deep);font-weight:650}
+
+/* annotations */
+.anno{position:fixed;right:16px;bottom:16px;z-index:55;width:300px;background:#101317;color:#e8ecef;border-radius:14px;padding:14px 16px;font-size:12.5px;line-height:1.6;box-shadow:0 10px 30px rgba(0,0,0,.28)}
+.anno h4{margin:0 0 6px;font-size:12.5px;color:var(--teal2);letter-spacing:.02em}
+.anno p+p{margin-top:8px}
+.anno .x{position:absolute;right:10px;top:9px;color:#8b959e;font-size:15px}
+body.noanno .anno{display:none}
+body.noanno .pin{display:none}
+.pin{position:absolute;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;font-size:11.5px;font-weight:700;display:grid;place-items:center;box-shadow:0 0 0 3px rgba(255,255,255,.9),0 2px 8px rgba(0,0,0,.3);z-index:20}
+.hotwrap{position:relative}
+
+/* overlays */
+.ov{position:fixed;inset:0;z-index:80;background:rgba(12,15,19,.72);display:grid;place-items:center;padding:24px}
+.ov .in{background:#fff;border-radius:16px;max-width:1100px;width:100%;max-height:88vh;overflow:auto;padding:18px 20px 20px}
+.ov .in.wide{max-width:1220px}
+.ov img{width:100%;border-radius:10px;border:1px solid var(--hair)}
+.ov .cap{margin-top:10px;font-size:13px;color:var(--dim)}
+.ov .pin{position:absolute}
+.ov .rel{position:relative}
+.ov .cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ov .cmp figure{margin:0}
+.ov .cmp figcaption{font-size:12.5px;color:var(--dim);margin-top:6px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:90;background:#101317;color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.foot{margin-top:40px;font-size:12px;color:var(--faint);line-height:1.7}
+
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const A='assets/';
+const SHOTS=[
+ {id:1,img:'clip-01-sunset.jpg',t:'日落观景台',d:'原声保留 · 3.2s'},
+ {id:2,img:'clip-02-street.jpg',t:'老城夜市',d:'去掉 2 段停顿 · 4.0s'},
+ {id:3,img:'clip-03-cafe.jpg',t:'海边咖啡馆',d:'加字幕 · 3.4s'},
+ {id:4,img:'clip-04-ocean.jpg',t:'海岸浪花',d:'配乐起 · 4.4s'},
+];
+const OPS=[
+ {id:'trim',n:'去停顿',d:'删掉 2 段无声停顿，共 2 秒',cost:0,dep:[]},
+ {id:'cap',n:'加字幕',d:'逐句识别，34 字，自动断句',cost:1,dep:['trim']},
+ {id:'music',n:'配乐',d:'轻快旅拍曲，随人声自动压低',cost:1,dep:['trim']},
+ {id:'ratio',n:'改竖版 9:16',d:'主体跟随，保留人脸在画面内',cost:0,dep:[]},
+ {id:'cover',n:'封面',d:'取第 1 镜日落帧 + 标题',cost:0,dep:['ratio']},
+];
+const PATHS=[
+ {k:'clips',t:'我有素材',h:'把 4 段旅行素材剪成 20 秒短片',m:['4 段素材','约 20s','先看方案'],btn:'预览方案',img:['clip-01-sunset.jpg','clip-03-cafe.jpg','preview-vertical.jpg']},
+ {k:'idea',t:'我只有想法',h:'一句话或一张图，先看 3 个方向',m:['文字或图片','先看方向','再估费用'],btn:'看 3 个方向',img:['tpl-cafe.jpg','tpl-city.jpg','tpl-golden.jpg']},
+ {k:'done',t:'我已有成片',h:'横版改竖版、换语言、换风格再发一版',m:['1 条成片','约 15s','只改画幅'],btn:'快速修改',img:['src-center.jpg','tpl-weekend.jpg','preview-vertical.jpg']},
+];
+const HOT=[
+ {img:'hot-campaign.jpg',t:'活动位（轮换）',s:'首屏轮换 · 取自实拍'},
+ {img:'hot-editor.jpg',t:'影片編輯器',s:'時間軸模式編輯'},
+ {img:'hot-studio.jpg',t:'影片工作室',s:'HappyWan'},
+ {img:'hot-design.jpg',t:'設計工作室',s:'有 AI 加持的設計代理'},
+ {img:'hot-tts.jpg',t:'文字轉語音',s:'100 多種逼真語音'},
+];
+const CHIPS=['社群媒體','免費特效','比賽日','產品特效','人像特效','特效','海報','品牌宣傳','照片','齋戒月','電影攝影'];
+const INSP=['clip-01-sunset.jpg','clip-02-street.jpg','tpl-weekend.jpg','clip-04-ocean.jpg','tpl-golden.jpg','tpl-city.jpg','clip-03-cafe.jpg','tpl-cafe.jpg','src-center.jpg','tpl-golden.jpg'];
+
+let S={view:'home',draft:'',path:null,ops:{trim:1,cap:1,music:1,ratio:1,cover:1},fix:null,target:20,have:20,
+ step:0,paused:false,failed:null,skipped:{},ver:1,keep:{trim:1,cap:1,music:1,ratio:1,cover:1},voice:null,split:50,saved:false,anno:true,real:false};
+
+const $=s=>document.querySelector(s);
+const on=id=>S.ops[id]?'on':'';
+const activeOps=()=>OPS.filter(o=>S.ops[o.id]);
+const cost=()=>activeOps().reduce((a,o)=>a+o.cost,0)+(S.fix==='gen'?4:0);
+const dur=()=>{let d=S.have;if(S.ops.trim)d-=2;if(S.fix==='short')d=d;if(S.fix==='extend'||S.fix==='gen')d=S.target;return d};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ic=d=>`<svg viewBox="0 0 24 24">${d}</svg>`;
+const I={
+ home:'<path d="M4 11l8-7 8 7v9H14v-6H10v6H4z"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',
+ design:'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 16l4-4 4 4 3-3 5 5"/><circle cx="9" cy="9" r="1.3"/>',
+ film:'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 4v16M15 4v16M4 9h5M4 15h5M15 9h5M15 15h5"/>',
+ cut:'<circle cx="6" cy="7" r="2.5"/><circle cx="6" cy="17" r="2.5"/><path d="M8 8.5L20 18M8 15.5L20 6"/>',
+ voice:'<path d="M5 10v4M9 7v10M13 9v6M17 5v14M21 10v4"/>',
+ grid:'<circle cx="7" cy="7" r="1.6"/><circle cx="17" cy="7" r="1.6"/><circle cx="7" cy="17" r="1.6"/><circle cx="17" cy="17" r="1.6"/>',
+ tpl:'<rect x="6" y="4" width="12" height="16" rx="2"/><path d="M10 4v16"/>',
+ skill:'<path d="M5 5h6a3 3 0 013 3v11a2.5 2.5 0 00-2.5-2.5H5zM19 5h-6a3 3 0 00-3 3"/>',
+ insight:'<circle cx="11" cy="11" r="6"/><path d="M16 16l4 4M11 8v3l2 1"/>',
+ db:'<path d="M4 8c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 8v8c0 1.7 3.6 3 8 3s8-1.3 8-3V8"/>',
+ share:'<circle cx="6" cy="12" r="2.2"/><circle cx="18" cy="6" r="2.2"/><circle cx="18" cy="18" r="2.2"/><path d="M8 11l8-4M8 13l8 4"/>',
+ news:'<circle cx="12" cy="12" r="4" fill="none"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/>',
+ cast:'<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 20h8"/>',
+ bell:'<path d="M6 16V11a6 6 0 1112 0v5l1.5 2h-15zM10 20a2 2 0 004 0"/>',
+ help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-.9.6-1.5 1.1-1.5 2.2M12 17v.5"/>',
+ mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/>',
+ up:'<path d="M12 19V6M6 11l6-6 6 6"/>',
+ x:'<path d="M6 6l12 12M18 6L6 18"/>',
+};
+const NAVS=[['home','首頁',I.home,1],null,['用 AI 來創作'],['design','設計工作室',I.design],['film','影片工作室',I.film],['cut','影片編輯器',I.cut],['voice','語音工作室',I.voice],['grid','所有工具',I.grid],null,['範本與專案'],['tpl','範本',I.tpl],['skill','技能',I.skill],['insight','智慧洞察',I.insight],['db','資料庫',I.db],['share','分享並排程',I.share]];
+
+function chrome(){return `<div class="chrome">
+ <b>先预演，再成片</b><span class="hint">CapCut Web 首页改版 · 可交互 Demo · 吴瑜英 2026.12</span><span class="sp"></span>
+ <button data-do="anno" class="${S.anno?'on':''}">设计标注</button>
+ <button data-do="evidence">现状证据（实拍）</button>
+ <button data-do="reset">重置</button>
+</div>`}
+function side(){return `<aside class="side">
+ <div class="logo"><svg viewBox="0 0 24 24"><path d="M4 6h16l-5 6 5 6H4l5-6z" fill="#15191e"/></svg>CapCut</div>
+ <button class="btnnew" data-do="fresh">${ic(I.plus).replace('<svg','<svg width="18" height="18" stroke="#0b2b29" fill="none" stroke-width="2.2" stroke-linecap="round"')}新建</button>
+ ${NAVS.map(n=>n===null?'<div style="height:8px"></div>':typeof n[0]==='string'&&n.length===1?`<div class="grp">${n[0]}</div>`:`<button class="nav ${n[3]?'sel':''}" data-do="nav:${n[0]}">${ic(n[2])}${n[1]}</button>`).join('')}
+ <div class="tail">${ic(I.news)}最新消息</div>
+</aside>`}
+function topbar(){return `<div class="top"><span class="up">升級</span>${ic(I.cast)}${ic(I.share)}<span class="bell">${ic(I.bell)}<i>1</i></span>${ic(I.help)}<span class="av"></span></div>`}
+function planbar(){
+ const q=S.draft.trim();
+ const items=['去停頓','加字幕','配樂',`${dur()}s`];
+ return `<div class="planbar">${items.map((t,i)=>`<span class="pill ${q?'on':''}">${t}</span>`).join('<span>·</span>')}<span class="cost">約 ${cost()+ (q?3:0)} 積分</span></div>`}
+function home(){
+ const q=S.draft.trim();
+ return `<main>
+ <div class="hero">
+  <div class="eyebrow">由 CapCut AI 提供技術支援</div>
+  <h1>今天想做什么视频？</h1>
+  <div class="tabs"><span class="sel">影片</span><span>設計</span></div>
+  <div class="box" style="max-width:720px;margin:0 auto;text-align:left">
+   <textarea id="draft" placeholder="說一句你想做的，先看方案再花積分">${esc(S.draft)}</textarea>
+   <div class="tools"><span class="chip">＋</span><span class="chip">自動 ⌄</span><span class="chip">Skills</span>
+    <button class="send ${q?'rdy':''}" data-do="go" ${q?'':'disabled'} aria-label="预览方案">${ic(I.up).replace('<svg','<svg width="17" height="17" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"')}</button></div>
+  </div>
+  ${planbar()}
+  <div class="survey">你的问卷：<b>個人使用者 · 日常生活影片</b><button data-do="survey">修改</button></div>
+ </div>
+
+ <section class="sec"><div class="hd"><h2>从你手上有的东西开始</h2><button class="btn ln" data-do="sample" style="padding:6px 12px;font-size:12.5px">使用示例素材体验</button></div>
+  <div class="cards">${PATHS.map((p,i)=>`<button class="pcard ${S.path===i?'sel':''}" data-do="path:${i}">
+   <div class="trio"><div><img src="${A+p.img[0]}" alt="${p.t} 原素材"><span class="tag">原素材</span></div>
+   <div class="mid"><img src="${A+p.img[1]}" alt="处理中"><span class="tag">处理后</span></div>
+   <div><img src="${A+p.img[2]}" alt="成片"><span class="tag">成片</span></div></div>
+   <div class="bd"><h3>${p.t}</h3><p class="sm">${p.h}</p>
+   <div class="meta">${p.m.map(m=>`<span>${m}</span>`).join('')}</div>
+   <div class="go">${p.btn} →</div></div></button>`).join('')}</div>
+ </section>
+
+ <section class="sec"><div class="hd"><h2>熱門功能</h2><small>查看全部 ›</small></div>
+  <div class="hot">${HOT.map(h=>`<div class="h"><div class="im"><img src="${A+h.img}" alt="${h.t}"></div><div class="tx"><h3>${h.t}</h3><small>${h.s}</small></div></div>`).join('')}</div>
+ </section>
+
+ <section class="sec"><div class="hd"><h2>靈感</h2><small>个性化排序未验证</small></div>
+  <div class="chips">${CHIPS.map((c,i)=>`<span class="${i==0?'sel':''}">${c}</span>`).join('')}</div>
+  <div class="insp">${INSP.map(f=>`<img src="${A+f}" alt="灵感">`).join('')}</div>
+ </section>
+ <div class="foot">改版只在首屏中央区域：标题、输入框、预演条、三张处境卡。左侧栏、顶栏、熱門功能、靈感保持真实 CapCut 结构。<br>素材为生成图片，仅用于演示；真实截图取自 2026-12-20 CapCut Web 首页与新人问卷。</div>
+ </main>`}
+const crumb=t=>`<div class="crumb"><button data-do="home">首頁</button><span>›</span><span>${t}</span></div>`;
+const steps=n=>`<div class="steps">${['1 說处境','2 看方案','3 看它剪','4 逐條採納'].map((s,i)=>`<span class="${i==n?'on':i<n?'done':''}">${s}</span>`).join('')}</div>`;
+
+function plan(){
+ const ops=activeOps(), d=dur(), c=cost(), lack=Math.max(0,S.target-d);
+ const missing=!S.fix&&lack>0;
+ return `<main>${crumb('預覽方案')}${steps(1)}
+ <div class="bar wrap" style="margin-bottom:12px"><h2>先看方案，確認後才開始</h2>
+  <span class="sm">目標 ${S.target}s · 素材原長 ${S.have}s · 去停頓後 ${S.have-2}s · 預計成片 ${d}s · 約 ${c} 積分</span></div>
+ <div class="grid2"><div>
+  <div class="panel"><h3>分鏡順序</h3><p class="sm" style="margin:4px 0 12px">Agent 建議的 20 秒順序，每格可單獨換掉</p>
+   <div class="strip">${SHOTS.map(s=>`<div class="shot"><img src="${A+s.img}" alt="${s.t}"><span class="n">${s.id}</span><div class="d"><h3>${s.t}</h3><small>${s.d}</small></div></div>`).join('')}</div>
+  </div>
+  <div class="panel"><div class="bar"><h3>會做的動作</h3><small>預選建議，集中確認一次</small></div>
+   <div class="ops">${OPS.map(o=>`<button class="op ${on(o.id)}" data-do="op:${o.id}">
+     <span class="ck">${S.ops[o.id]?'✓':''}</span>
+     <span class="grow"><span class="nm">${o.n}</span> <span class="ds">${o.d}</span></span>
+     <span class="cost">${o.cost?`+${o.cost} 積分`:'免費'}</span></button>`).join('')}</div>
+   ${missing?`<div class="alert"><div class="t">素材不夠：目標 ${S.target}s，去停頓後只剩 ${S.have-2}s，還差 ${lack} 秒</div>
+     <div class="fixes">
+      <button class="fix" data-do="fix:short"><b>縮短成片</b><span>就用現有 18 秒，目標改成 18s</span><span class="c">0 積分</span></button>
+      <button class="fix" data-do="fix:extend"><b>延長現有畫面</b><span>第 4 鏡放慢到 6.4s，補到 ${S.target} 秒</span><span class="c">0 積分</span></button>
+      <button class="fix" data-do="fix:gen"><b>生成補鏡</b><span>AI 生成 1 段 2 秒海岸空鏡</span><span class="c">+4 積分</span></button>
+     </div><p class="sm" style="margin-top:10px">確認前不會執行，也不會扣積分。</p></div>`
+    :S.fix?`<div class="alert" style="border-color:#b9e6e2;background:var(--wash)"><div class="t" style="color:var(--deep)">已選補法：${{short:'縮短成片',extend:'延長現有畫面',gen:'生成補鏡 +4 積分'}[S.fix]}</div>
+     <p class="sm" style="margin-top:4px">成片時長 ${d}s，總消耗 ${c} 積分。<button class="btn ln" data-do="fix:clear" style="padding:4px 10px;font-size:12px;margin-left:8px">重選</button></p></div>`:''}
+   <div class="acts"><button class="btn pri" data-do="run" ${missing?'disabled':''}>開始生成草稿</button>
+    <button class="btn sec" data-do="home">回首页改需求</button>
+    ${missing?'<span class="sm" style="align-self:center">先選一種補法才能開始</span>':''}</div>
+  </div>
+ </div><aside>
+  <div class="panel"><h3>這次會花什麼</h3><div class="kv" style="margin-top:12px">
+   <div class="r"><span>成片時長</span><b>${d} 秒</b></div>
+   <div class="r"><span>用到素材</span><b>4 段 · 原長 ${S.have}s</b></div>
+   <div class="r"><span>積分消耗</span><b>${c} 積分</b></div>
+   <div class="r"><span>你的餘額</span><b>50 積分</b></div>
+   <div class="r"><span>可撤回</span><b>每一步都能單獨撤</b></div>
+   <div class="r"><span>原片</span><b>不修改，另存草稿</b></div>
+  </div><p class="sm" style="margin-top:12px">右上是「升級」不是餘額，所以消耗寫在這裡。</p></div>
+  <div class="panel"><h3>和現在的差別</h3><p class="sm" style="margin-top:8px">現在的 Skills / AutoCut 是說完直接執行；這裡是執行前先讓你看懂會做什麼、花多少、能不能退。</p></div>
+ </aside></div></main>`}
+const STEPS=()=>activeOps().map(o=>({id:o.id,n:o.n,d:o.d}));
+function run(){
+ const st=STEPS(), total=st.length, done=S.step, fail=S.failed, pa=S.paused;
+ const segs=SHOTS.map((s,i)=>{const fin=i<done;return `<div class="seg ${fin?'done':''}" style="flex:${S.ops.trim?1:1.12}"><img src="${A+s.img}" alt=""><span class="lb">${s.id} ${s.t}</span></div>`}).join('');
+ const caps=Array.from({length:10},(_,i)=>{const cut=S.ops.trim&&(i==2||i==6);const fin=i<done*2.5;return `<div class="c ${fin?'done':''} ${cut?'cut':''}"></div>`}).join('');
+ return `<main>${crumb('生成草稿')}${steps(2)}
+ <div class="bar wrap" style="margin-bottom:12px"><h2>看它剪：每一步都能單獨撤</h2>
+  <span class="sm">已完成 ${done}/${total} 步 · ${pa?'已暫停':'進行中'}${fail?' · 有 1 步失敗':''}</span></div>
+ <div class="grid2"><div>
+  <div class="tl"><div class="bar"><h3 style="color:#fff">時間線</h3><small style="color:#9aa4ad">${S.ops.trim?'去停頓後 18s':'未去停頓 20s'}</small></div>
+   <div class="tracks"><div class="trk">${segs}</div><div class="cap">${caps}</div></div>
+   <p class="note" style="color:#9aa4ad">深色＝還沒處理；亮起＝已處理。字幕軌的紅色＝被去停頓刪掉的 2 秒。</p></div>
+  <div class="caps">${st.map((s,i)=>{
+    let cls='',lbl='',x='';
+    if(fail===s.id){cls='fail';lbl='失敗';x=`<button data-do="retry">重試</button><button data-do="skip:${s.id}">跳過</button>`}
+    else if(S.skipped[s.id]){cls='skip';lbl='已跳過';x=`<button data-do="unskip:${s.id}">恢復</button>`}
+    else if(i<done){cls='done';lbl='已應用';x=`<button data-do="undo:${s.id}">撤銷</button>`}
+    else if(i===done&&!pa&&!fail){cls='run';lbl='進行中'}
+    else{lbl='未做'}
+    return `<div class="capsule ${cls}"><b>${i+1}</b><span class="grow"><span>${s.n}</span> <span style="color:#9aa4ad">${s.d}</span></span><span class="st">${lbl}</span><span class="x">${x}</span></div>`}).join('')}
+  </div>
+  <div class="panel" style="margin-top:14px"><div class="acts" style="margin-top:0">
+   ${pa?`<button class="btn pri" data-do="resume">繼續第 ${done+1} 步</button>`:`<button class="btn ln" data-do="pause" ${fail||done>=total?'disabled':''}>暫停</button>`}
+   ${fail?'':`<button class="btn ln" data-do="fail" ${done>=total||pa?'disabled':''}>模擬一步失敗</button>`}
+   <button class="btn sec" data-do="review" ${done>0?'':'disabled'}>去看結果</button>
+   <button class="btn ln" data-do="home">離開（暫停並保留草稿）</button>
+  </div>
+  <p class="note"><b>暫停 / 離開</b>：已完成的標「已應用」保留，未做的標「未做」，回來從第 ${Math.min(done+1,total)} 步繼續，原片不變。<br>
+  <b>失敗</b>：只回退該步，已完成的不重跑；唯一操作（改豎版）和必要的生成步驟不可跳過。<br>
+  <b>撤銷</b>：撤掉某一步，依賴它的步驟會標記「需重算」，不會靜默改動你的選擇。</p></div>
+ </div><aside>
+  <div class="panel"><h3>三種狀態</h3><div class="kv" style="margin-top:12px">
+   <div class="r"><span>暫停</span><b>已完成保留，可續</b></div>
+   <div class="r"><span>失敗</span><b>只退該步</b></div>
+   <div class="r"><span>撤銷</span><b>依賴項需重算</b></div>
+  </div></div>
+  <div class="panel"><h3>撤銷去停頓會怎樣</h3><p class="sm" style="margin-top:8px">總長 18s → 20s；字幕時點和配樂節拍要重新對齊，已選標題不變。</p></div>
+ </aside></div></main>`}
+function review(){
+ const k=Object.keys(S.keep).filter(i=>S.keep[i]).length;
+ const v2=S.ver==2;
+ const capTxt=S.keep.trim?'日落、海風、<s>和</s> 一杯冰咖啡':'日落、海風、和一杯冰咖啡';
+ const deps={cap:'依賴 去停頓',music:'依賴 去停頓',cover:'依賴 改豎版'};
+ const removed=S.keep.trim?'':`<div class="kp on" style="border-style:dashed"><span class="ck" style="background:#fff;color:var(--dim);border-color:#b6bec6">–</span>
+   <span class="grow"><b>已移除：開頭停頓 2 秒</b><span class="sm"> 取消去停頓後已恢復</span></span>
+   <button class="btn ln" data-do="restorepause" style="padding:5px 10px;font-size:12px">再移除</button></div>`;
+ return `<main>${crumb('對照與採納')}${steps(3)}
+ <div class="bar wrap" style="margin-bottom:12px"><h2>逐條採納：AI 的改動以提案疊在原片上</h2>
+  <span class="sm">保留 ${k}/5 項 · 版本 V${S.ver}${S.saved?' · 已存為新項目':''}</span></div>
+ <div class="grid2"><div>
+  <div class="panel"><div class="stage">
+   <div class="vwrap"><img src="${A}${v2?'clip-02-street.jpg':'preview-vertical.jpg'}" alt="成片預覽">
+    <div style="position:absolute;inset:0;clip-path:inset(0 ${100-S.split}% 0 0)"><img src="${A}src-center.jpg" alt="原片" style="width:100%;height:100%;object-fit:cover"></div>
+    <div class="split" style="left:${S.split}%"></div>
+    <span class="lbl" style="left:8px">原片</span><span class="lbl" style="right:8px">AI 草稿 V${S.ver}</span>
+    <div class="cap">${capTxt}</div></div>
+  </div>
+  <div class="bar" style="margin-top:12px"><span class="sm">拖動分割線對照原片</span>
+   <input type="range" min="0" max="100" value="${S.split}" id="split" style="width:200px"></div>
+  <div class="vers"><button class="${v2?'':'on'}" data-do="ver:1">V1 · 日落開場</button><button class="${v2?'on':''}" data-do="ver:2">V2 · 夜市開場</button>
+   <span class="sm" style="align-self:center;margin-left:6px">換一版不覆蓋，V1 仍在</span></div>
+  </div>
+  <div class="panel"><h3>選擇保留的修改</h3><p class="sm" style="margin:4px 0 12px">取消勾選＝撤掉這一項，其他修改不動</p>
+   <div class="keep">${OPS.map(o=>`<button class="kp ${S.keep[o.id]?'on':''}" data-do="keep:${o.id}">
+     <span class="ck">${S.keep[o.id]?'✓':''}</span><span class="grow"><b>${o.n}</b> <span class="sm">${o.d}</span></span>
+     ${!S.keep[o.id]&&deps[o.id]?`<span class="dep">${deps[o.id]} · 需重算</span>`:''}</button>`).join('')}${removed}</div>
+   <div class="acts"><button class="btn pri" data-do="save" ${k?'':'disabled'}>${S.saved?'已存為新項目 ✓':'存為新項目'}</button>
+    <button class="btn ln" data-do="run">回去看它剪</button></div>
+   <p class="note">存的是<b>獨立副本</b>，原片和已保存版本不變。</p></div>
+ </div><aside>
+  <div class="panel"><h3>語音微調</h3><p class="sm" style="margin:6px 0 10px">已經有畫面做參照時才出現。說的每一句落成一條可撤銷操作。</p>
+   <div class="voice"><span class="mic">${ic(I.mic).replace('<svg','<svg width="18" height="18" stroke="#2b3238" fill="none" stroke-width="1.7" stroke-linecap="round"')}</span>
+    <input id="vtext" placeholder="例如：這段太拖，砍到 3 秒" value="${esc(S.voice||'')}">
+    <button class="btn pri" data-do="voice">送出</button></div>
+   <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
+    <button class="btn ln" data-do="vsay:這段太拖，砍到 3 秒" style="padding:5px 10px;font-size:12px">這段太拖，砍到 3 秒</button>
+    <button class="btn ln" data-do="vsay:換首更燃的" style="padding:5px 10px;font-size:12px">換首更燃的</button>
+    <button class="btn ln" data-do="vsay:第三句字幕改成海風" style="padding:5px 10px;font-size:12px">第三句字幕改成海風</button></div>
+   ${S.voice?`<div class="alert" style="border-color:#b9e6e2;background:var(--wash)"><div class="t" style="color:var(--deep)">已套用：${esc(S.voice)}</div>
+     <p class="sm" style="margin-top:4px">改動貼在第 3 鏡上，可單獨撤銷。<button class="btn ln" data-do="vundo" style="padding:4px 10px;font-size:12px;margin-left:6px">撤銷這句</button></p></div>`:''}
+  </div>
+  <div class="panel"><h3>為什麼語音不在首页</h3><p class="sm" style="margin-top:8px">首页是空白輸入框，對著它說話門檻更高；而且語音只是一種輸入方式，回答不了「我該從哪開始」。</p></div>
+ </aside></div></main>`}
+
+function idea(){
+ return `<main>${crumb('看 3 個方向')}${steps(1)}
+ <div class="bar wrap" style="margin-bottom:12px"><h2>先看 3 個故事方向，選定再估費用</h2><span class="sm">不生成影片 · 0 積分</span></div>
+ <div class="cards">${[['海邊咖啡館的一天','tpl-cafe.jpg','慢節奏 · 3 鏡 · 15s'],['城市夜行','tpl-city.jpg','快節奏 · 5 鏡 · 12s'],['黃金時刻獨白','tpl-golden.jpg','情緒向 · 4 鏡 · 20s']].map((d,i)=>`
+  <button class="pcard" data-do="pick:${i}"><div style="height:170px;overflow:hidden"><img src="${A+d[1]}" alt="${d[0]}" style="width:100%;height:100%;object-fit:cover"></div>
+  <div class="bd"><h3>${d[0]}</h3><p class="sm">${d[2]}</p><div class="go">選這個方向 →</div></div></button>`).join('')}</div>
+ <p class="note">方向階段只出分鏡和費用估算，不直接出片——用戶在這裡改方向的成本是 0。</p></main>`}
+
+function quick(){
+ return `<main>${crumb('快速修改')}${steps(1)}
+ <div class="bar wrap" style="margin-bottom:12px"><h2>單項任務直接做，不出方案卡</h2><span class="sm">只改畫幅 · 保留原聲 · 0 積分</span></div>
+ <div class="panel" style="max-width:680px"><h3>橫版改豎版 9:16</h3>
+  <p class="sm" style="margin:6px 0 12px">預設只調整畫幅並保留原聲。想同時換語言或風格，再走完整方案。</p>
+  <div class="strip" style="grid-template-columns:1fr 1fr"><div class="shot"><img src="${A}src-center.jpg" alt="原片" style="height:120px"><div class="d"><h3>原片 16:9</h3><small>15 秒 · 原聲</small></div></div>
+   <div class="shot"><img src="${A}preview-vertical.jpg" alt="改後" style="height:120px;object-position:center"><div class="d"><h3>改後 9:16</h3><small>主體跟隨 · 原聲保留</small></div></div></div>
+  <div class="acts"><button class="btn pri" data-do="home">完成</button><button class="btn ln" data-do="path:0">改用完整方案</button></div></div></main>`}
+const PINS=[
+ {n:1,x:50,y:9,t:'首屏是輪換的營銷位',d:'real-home-a 這裡是「Seedance 2.6：迄今最佳的影片模型」；1 分鐘後的 real-home-b，同一位置換成「CapCut AI 紅白クリエイター 合戰 2026」活動圖。營銷位隨時間輪換，不是按問卷答案變化。'},
+ {n:2,x:50,y:30,t:'輸入框沒有「我手上有什麼」的位置',d:'框上只有「影片 / 設計」切換，框內只有「自動 ⌄」和「Skills」。帶著 4 段素材來的人，沒有地方說素材情況，也沒有地方說想要多長。'},
+ {n:3,x:34,y:57,t:'熱門功能全是工具名',d:'影片編輯器、影片工作室、設計工作室、文字轉語音；後兩個副標題還是模型名（HappyWan、有 AI 加持的設計代理）。用戶得自己把「剪成旅行短片」翻譯成工具名。'},
+ {n:4,x:86,y:4,t:'看不到積分餘額',d:'右上角只有「升級」徽標，沒有餘額，也沒有本次任務的預估消耗。所以方案卡把時長、消耗、素材數寫在確認之前。'},
+];
+function evidence(){
+ return `<div class="ov" data-do="close"><div class="in wide" onclick="event.stopPropagation()">
+  <div class="bar"><h2>現狀證據：2026-12-20 CapCut Web 實拍</h2><button class="btn ln" data-do="close">關閉</button></div>
+  <p class="sm" style="margin:6px 0 14px">新帳號走完 3 步問卷（個人使用者 · 日常生活影片）後，首屏與問卷前一致。以下 4 點是從截圖觀察到的結構問題。</p>
+  <div class="rel"><img src="${A}real-home-a.jpg" alt="CapCut Web 首頁實拍">
+   ${PINS.map(p=>`<button class="pin" style="left:${p.x}%;top:${p.y}%" data-do="pin:${p.n-1}" title="${p.t}">${p.n}</button>`).join('')}</div>
+  <div id="pinbox" style="margin-top:12px"></div>
+  <h3 style="margin:20px 0 8px">同一帳號 1 分鐘內的兩張首頁</h3>
+  <div class="cmp"><figure><img src="${A}real-home-a.jpg" alt="real-home-a"><figcaption>18:32 · 首卡為影片廣告圖，佔位「Try Seedance 2.6…」</figcaption></figure>
+   <figure><img src="${A}real-home-b.jpg" alt="real-home-b"><figcaption>18:31 · 首卡換成紅白クリエイター活動圖，佔位「使用 Seedance 2.0 Mini 和 Seedance 2.0 4K…」</figcaption></figure></div>
+  <h3 style="margin:20px 0 8px">問卷問過的三件事</h3>
+  <div class="cmp" style="grid-template-columns:repeat(3,1fr)">
+   <figure><img src="${A}real-survey-1.jpg" alt="問卷 1/3"><figcaption>1/3 請問您的角色是？（單選，可跳過）</figcaption></figure>
+   <figure><img src="${A}real-survey-2.jpg" alt="問卷 2/3"><figcaption>2/3 您想做什麼？</figcaption></figure>
+   <figure><img src="${A}real-survey-3.jpg" alt="問卷 3/3"><figcaption>3/3 您使用 CapCut 創作哪些類型的影片呢？（可複選）</figcaption></figure></div>
+  <p class="sm" style="margin-top:12px">措辭邊界：問卷副標寫「您的意見有助於我們為您提供個人化體驗」。本次只驗證了首屏——選完問卷後首屏結構與內容未觀察到變化；個性化是否作用於靈感流排序<b>未驗證</b>。</p>
+ </div></div>`}
+
+const ANNO={
+ home:['首页','改版只動中央：任務問句取代模型促銷標題；輸入框下加「預演條」，邊打字邊顯示會做的動作和預計消耗；三張處境卡按問卷答案排默認順序。','左側欄、頂欄、熱門功能、靈感保持真實 CapCut 結構，沒有推翻現有框架。'],
+ plan:['方案卡','Agent 不直接出片，先給一份可勾選的方案：分鏡順序、5 個動作、時長、消耗、素材數。','對應 Firefly Quick Cut「先設條件再生成初稿」和 Wisecut「執行前顯示預計點數」。'],
+ run:['執行與狀態','時間線自己長出來，每一步是一條可單獨撤銷的操作，不是黑盒進度條。','三種狀態：暫停保留已完成、失敗只退該步、撤銷後依賴項需重算。'],
+ review:['結果與採納','AI 的改動以提案疊在原片上，可拖分割線對照、逐條保留、換一版不覆蓋。','語音只在這裡出現：有畫面做參照時說話門檻最低，每句落成一條可撤銷操作。'],
+ idea:['只有想法','先給 3 個故事方向和費用估算，不生成影片。這一階段改方向的成本是 0。'],
+ quick:['單項任務','只加字幕、只改畫幅這類單項需求直接做，不出方案卡，避免預演拖慢熟手。'],
+};
+function anno(){
+ const a=ANNO[S.view];if(!a)return '';
+ return `<div class="anno"><button class="x" data-do="anno">×</button><h4>設計標註 · ${a[0]}</h4>${a.slice(1).map(t=>`<p>${t}</p>`).join('')}</div>`}
+
+let timer=null;
+function render(){
+ document.body.classList.toggle('noanno',!S.anno);
+ let body='';
+ if(S.view==='home')body=home();
+ else if(S.view==='plan')body=plan();
+ else if(S.view==='run')body=run();
+ else if(S.view==='review')body=review();
+ else if(S.view==='idea')body=idea();
+ else if(S.view==='quick')body=quick();
+ $('#app').innerHTML=chrome()+`<div class="shell">${side()}<div>${topbar()}${body}</div></div>`+anno()+(S.ov?evidence():'');
+ const d=$('#draft');if(d){d.addEventListener('input',e=>{S.draft=e.target.value;const p=document.querySelector('.planbar');const q=S.draft.trim();if(p)p.outerHTML=planbar();const b=document.querySelector('.send');if(b){b.classList.toggle('rdy',!!q);b.disabled=!q}});d.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();if(S.draft.trim())go()}})}
+ const sp=$('#split');if(sp)sp.addEventListener('input',e=>{S.split=+e.target.value;render()});
+ const vt=$('#vtext');if(vt)vt.addEventListener('input',e=>{S.voice=e.target.value});
+}
+function go(){S.view='plan';S.fix=null;render()}
+function tick(){clearInterval(timer);timer=setInterval(()=>{const t=STEPS().length;if(S.step<t&&!S.paused&&!S.failed){S.step++;render()}else clearInterval(timer)},1500)}
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
+
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-do]');if(!b)return;
+ const [k,v]=b.dataset.do.split(':');
+ if(k==='anno'){S.anno=!S.anno;render()}
+ else if(k==='evidence'){S.ov=true;render()}
+ else if(k==='close'){S.ov=false;render()}
+ else if(k==='pin'){const p=PINS[+v];$('#pinbox').innerHTML=`<div class="alert" style="border-color:#b9e6e2;background:var(--wash);margin-top:0"><div class="t" style="color:var(--deep)">${p.n}. ${p.t}</div><p class="sm" style="margin-top:4px">${p.d}</p></div>`}
+ else if(k==='reset'){clearInterval(timer);S={...S,view:'home',draft:'',path:null,ops:{trim:1,cap:1,music:1,ratio:1,cover:1},fix:null,step:0,paused:false,failed:null,skipped:{},ver:1,keep:{trim:1,cap:1,music:1,ratio:1,cover:1},voice:null,split:50,saved:false,ov:false};render()}
+ else if(k==='home'||k==='nav'){clearInterval(timer);S.view='home';S.ov=false;render()}
+ else if(k==='fresh'){clearInterval(timer);S.view='home';S.draft='';render();toast('新建：左側固定入口保留，熟手不必經過 Agent')}
+ else if(k==='go'){go()}
+ else if(k==='path'){S.path=+v;const p=PATHS[+v];if(p.k==='clips'){S.draft='把 4 段旅行素材剪成 20 秒短片';S.view='plan';S.fix=null;render()}else if(p.k==='idea'){S.view='idea';render()}else{S.view='quick';render()}}
+ else if(k==='sample'){S.draft='把 4 段旅行素材剪成 20 秒短片';S.view='plan';S.fix=null;render();toast('已帶入示例素材')}
+ else if(k==='survey'){toast('問卷答案決定三張處境卡的默認順序：個人使用者 → 有素材優先')}
+ else if(k==='op'){S.ops[v]=S.ops[v]?0:1;if(!S.ops.trim){S.ops.cap=0;S.ops.music=0}render()}
+ else if(k==='fix'){S.fix=v==='clear'?null:v;render()}
+ else if(k==='run'){S.view='run';S.step=0;S.paused=false;S.failed=null;S.skipped={};render();tick()}
+ else if(k==='pause'){clearInterval(timer);S.paused=true;render()}
+ else if(k==='resume'){S.paused=false;render();tick()}
+ else if(k==='fail'){const st=STEPS();const cur=st[S.step];if(cur){S.failed=cur.id;clearInterval(timer);render()}}
+ else if(k==='retry'){S.failed=null;render();tick()}
+ else if(k==='skip'){const st=STEPS();const cur=st.find(s=>s.id===v);if(cur&&(cur.id==='ratio'||cur.id==='gen')){toast('改豎版是唯一操作，不可跳過');return}S.skipped[v]=1;S.failed=null;S.step++;render();tick()}
+ else if(k==='unskip'){delete S.skipped[v];render()}
+ else if(k==='undo'){const i=STEPS().findIndex(s=>s.id===v);S.step=Math.max(0,i);S.ops[v]=0;if(v==='trim'){S.ops.cap=0;S.ops.music=0}render();toast('已撤銷，依赖它的步骤标记为需重算')}
+ else if(k==='review'){clearInterval(timer);S.view='review';render()}
+ else if(k==='keep'){S.keep[v]=S.keep[v]?0:1;S.saved=false;render()}
+ else if(k==='restorepause'){S.keep.trim=1;S.saved=false;render();toast('已移除開頭停頓 2 秒，總長 18s')}
+ else if(k==='ver'){S.ver=+v;S.saved=false;render()}
+ else if(k==='save'){S.saved=true;render();toast('已存為獨立副本，原片不變')}
+ else if(k==='vsay'){S.voice=v;render()}
+ else if(k==='voice'){const t=$('#vtext');S.voice=t&&t.value.trim()?t.value.trim():'這段太拖，砍到 3 秒';render()}
+ else if(k==='vundo'){S.voice=null;render()}
+ else if(k==='pick'){S.draft='海邊咖啡館的一天 · 15 秒';S.view='plan';S.fix='short';render();toast('已選定方向，進入方案卡')}
+});
+render();
+
+
+
+
+
+
+</script>
+</body>
+</html>

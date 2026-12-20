@@ -106,6 +106,13 @@ main{padding:26px 30px 60px;max-width:1160px}
 .insp img{height:132px;width:100%;object-fit:cover;border-radius:12px}
 
 /* survey overlay */
+.ed{display:grid;grid-template-columns:220px 1fr 250px;gap:14px;align-items:start}
+.ed .med{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ed .med img{width:100%;height:62px;object-fit:cover;border-radius:8px;border:1px solid var(--hair)}
+.ed .info{font-size:13px}
+.ed .info .r{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--hair)}
+.ed .info .r:last-child{border-bottom:none}
+.edtop{display:flex;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
 .sv{position:fixed;inset:41px 0 0 0;z-index:70;background:rgba(246,247,248,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center;padding:24px}
 .svc{width:min(760px,100%);background:#fff;border:1px solid var(--hair);border-radius:20px;box-shadow:0 18px 50px rgba(16,24,32,.14);padding:26px 30px 24px;position:relative}
 .svc .prog{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--dim);padding-right:60px}
@@ -317,7 +324,7 @@ function applyDef(){const d=def();if(!d)return;S.target=d.dur;if(d.cap){S.ops.ca
 const defLine=()=>{const d=def();if(!d)return '';const r=S.types.map(t=>TYPES[t]).join('、')||'未选类型';
  return `按你的问卷：${ROLES[S.role]||''} · ${r} → 默认 ${d.dur}s · ${d.ratio}${d.cap?' · 加字幕':''}`};
 let S={view:'survey',onboarded:false,sv:1,role:null,goal:null,types:[],skipped0:false,clips:0,upl:[0,0,0,0],draft:'',path:null,ops:{trim:1,cap:1,music:1,ratio:1,cover:1},fix:null,target:20,have:20,
- step:0,paused:false,failed:null,skipped:{},ver:1,keep:{trim:1,cap:1,music:1,ratio:1,cover:1},voice:null,split:50,saved:false,anno:true,real:false};
+ step:0,paused:false,failed:null,skipped:{},ver:1,keep:{trim:1,cap:1,music:1,ratio:1,cover:1},voice:null,split:50,saved:false,exported:false,exportOpen:false,anno:true,real:false};
 
 const $=s=>document.querySelector(s);
 const on=id=>S.ops[id]?'on':'';
@@ -403,6 +410,10 @@ function home(){
   <div class="chips">${CHIPS.map((c,i)=>`<span class="${i==0?'sel':''}">${c}</span>`).join('')}</div>
   <div class="insp">${insp().map(f=>`<img src="${A+f}" alt="灵感">`).join('')}</div>
  </section>
+ ${S.exported?`<section class="sec"><div class="hd"><h2>最近项目</h2><small>导出后回首页可见</small></div>
+  <div class="panel" style="display:flex;align-items:center;gap:14px"><img src="${A}preview-vertical.jpg" style="width:52px;height:70px;object-fit:cover;border-radius:8px">
+  <div style="flex:1"><b>旅行短片 · 18s</b><div class="sm">已导出 · 刚刚 · 1080P MP4 · 云端项目</div></div>
+  <button class="btn ln" data-do="editor">继续编辑</button><button class="btn ln" data-do="exportdlg">再导出</button></div></section>`:''}
  <div class="foot">改版只在首屏中央区域：标题、输入框、预演条、三张处境卡。左侧栏、顶栏、熱門功能、靈感保持真实 CapCut 结构。<br>素材为生成图片，仅用于演示；真实截图取自 2026-12-20 CapCut Web 首页与新人问卷。</div>
  </main>`}
 function survey(){
@@ -447,6 +458,57 @@ function upload(){
    <div class="r"><span>只有想法</span><b>不用放，先看方向</b></div></div></div>
   <div class="panel"><h3>为什么先读素材</h3><p class="sm" style="margin-top:8px">方案里的时长、要删的停顿、缺多少秒，都要先读完素材才算得出来。</p></div>
  </aside></div></main>`}
+
+function editor(){
+ const segs=SHOTS.map(s=>`<div class="seg done" style="flex:1"><img src="${A+s.img}" alt=""><span class="lb">${s.id} ${s.t}</span></div>`).join('');
+ const caps=Array.from({length:10},(_,i)=>`<div class="c done ${S.ops.trim&&(i==2||i==6)?'cut':''}"></div>`).join('');
+ return `<main>${crumb('人工精修 · 网页版剪辑器')}
+ <div class="bar wrap" style="margin-bottom:12px"><h2>AI 草稿已在时间线，精修后导出</h2>
+  <span class="sm">彩色段＝AI 已完成的修改 · 可拖动、裁剪、换转场</span></div>
+ <div class="edtop"><b style="font-size:17px">旅行短片 · 18s</b><span class="sm">自动保存 · 刚刚</span><span style="flex:1"></span>
+  <button class="btn ln" data-do="review">← 回采纳页</button><button class="btn pri" data-do="exportdlg">导出</button></div>
+ <div class="ed">
+  <div class="panel"><h3>素材</h3><div class="med" style="margin-top:10px">${SHOTS.map(s=>`<img src="${A+s.img}" alt="${s.t}" title="${s.t}">`).join('')}</div>
+   <p class="sm" style="margin-top:10px">AI 草稿 · 已在时间线</p></div>
+  <div class="panel"><div class="stage"><div class="vwrap"><img src="${A}preview-vertical.jpg" alt="预览"><div class="cap">${S.keep.cap?'海風、白牆、一杯冰咖啡':''}</div></div></div>
+   <div class="bar" style="margin-top:10px;justify-content:center"><button class="btn ln">▶ 播放</button><span class="sm">00:00 / 00:18 · 9:16</span></div></div>
+  <div class="panel"><h3>项目详情</h3><div class="info" style="margin-top:8px">
+   <div class="r"><span>名称</span><b>旅行短片</b></div>
+   <div class="r"><span>画幅</span><b>9:16</b></div>
+   <div class="r"><span>时长</span><b>18s</b></div>
+   <div class="r"><span>分辨率</span><b>1080P</b></div>
+   <div class="r"><span>帧率</span><b>30fps</b></div>
+   <div class="r"><span>来源</span><b>AI 草稿 V${S.ver}</b></div></div>
+   <p class="sm" style="margin-top:10px">精修只改这份副本，AI 的每条修改仍可回采纳页单独还原。</p></div>
+ </div>
+ <div class="tl" style="margin-top:14px"><div class="bar"><h3>時間線</h3><small>18s · 4 段 + 字幕 + 配樂</small></div>
+  <div class="tracks"><div class="trk">${segs}</div><div class="cap">${caps}</div></div>
+  <p class="note">此处为网页版剪辑器简化演示；完整工具（转场、变速、关键帧）与桌面 App 一致。</p></div>
+ </main>`}
+
+function exportModal(){
+ if(!S.exportOpen)return '';
+ return `<div class="sv"><div class="svc" style="width:min(880px,100%)">
+  <button class="skip" data-do="exportcancel">取消</button>
+  <h2 style="margin-top:0">导出成片</h2>
+  <div style="display:grid;grid-template-columns:270px 1fr;gap:24px;margin-top:14px;align-items:start">
+   <div><div style="position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--hair)"><img src="${A}preview-vertical.jpg" style="width:100%;display:block">
+    <button class="btn ln" style="position:absolute;left:8px;top:8px;background:#fff">编辑封面</button></div>
+    <p class="sm" style="margin-top:8px">封面取自第 1 镜海景帧</p></div>
+   <div>
+    <div class="kv">
+     <div class="r" style="padding:9px 0"><span>名称</span><b>旅行短片 · 18s</b></div>
+     <div class="r" style="padding:9px 0"><span>导出到</span><b>CapCut 云端 · 我的项目</b></div>
+     <div class="r" style="padding:9px 0"><span>分辨率</span><b>1080P</b></div>
+     <div class="r" style="padding:9px 0"><span>格式</span><b>MP4 · H.264</b></div>
+     <div class="r" style="padding:9px 0"><span>帧率</span><b>30fps</b></div>
+    </div>
+    <p class="sm" style="margin-top:10px">网页版导出保存到云端项目：首页「最近项目」可见，桌面 App 可继续编辑。</p>
+   </div>
+  </div>
+  <div class="ft"><span class="sm">时长 18s · 预计约 42MB · 导出不扣积分</span>
+   <button class="btn pri" data-do="doexport">导出</button></div>
+ </div></div>`}
 
 const crumb=t=>`<div class="crumb"><button data-do="home">首頁</button><span>›</span><span>${t}</span></div>`;
 function defbadge(){const d=def();if(!d)return '';return `<div class="survey" style="margin:4px 0 0;justify-content:flex-start"><b>${defLine()}</b></div>`}
@@ -558,8 +620,8 @@ function review(){
      <span class="ck">${S.keep[o.id]?'✓':''}</span><span class="grow"><b>${o.n}</b> <span class="sm">${o.d}</span></span>
      ${!S.keep[o.id]&&deps[o.id]?`<span class="dep">${deps[o.id]} · 需重算</span>`:''}</button>`).join('')}${removed}</div>
    <div class="acts"><button class="btn pri" data-do="save" ${k?'':'disabled'}>${S.saved?'已存為新項目 ✓':'存為新項目'}</button>
-    <button class="btn ln" data-do="run">回去看它剪</button></div>
-   <p class="note">存的是<b>獨立副本</b>，原片和已保存版本不變。</p></div>
+    ${S.saved?`<button class="btn pri" data-do="editor">去人工精修 →</button><button class="btn ln" data-do="exportdlg">直接导出</button>`:`<button class="btn ln" data-do="run">回去看它剪</button>`}</div>
+   <p class="note">存的是<b>獨立副本</b>，原片和已保存版本不變。${S.saved?'<br><b>接下来</b>：去网页版剪辑器人工精修，或直接导出——导出后回首页「最近项目」。':''}</p></div>
  </div><aside>
   <div class="panel"><h3>語音微調</h3><p class="sm" style="margin:6px 0 10px">已經有畫面做參照時才出現。說的每一句落成一條可撤銷操作。</p>
    <div class="voice"><span class="mic">${ic(I.mic).replace('<svg','<svg width="18" height="18" stroke="#2b3238" fill="none" stroke-width="1.7" stroke-linecap="round"')}</span>
@@ -640,8 +702,9 @@ function render(){
  else if(S.view==='review')body=review();
  else if(S.view==='idea')body=idea();
  else if(S.view==='quick')body=quick();
+ else if(S.view==='editor')body=editor();
  const shell=S.view==='survey'&&!S.onboarded?'':`<div class="shell">${side()}<div>${topbar()}${body}</div></div>`;
- $('#app').innerHTML=chrome()+shell+(S.view==='survey'?survey():'')+anno()+(S.ov?evidence():'');
+ $('#app').innerHTML=chrome()+shell+(S.view==='survey'?survey():'')+exportModal()+anno()+(S.ov?evidence():'');
  const d=$('#draft');if(d){d.addEventListener('input',e=>{S.draft=e.target.value;const p=document.querySelector('.planbar');const q=S.draft.trim();if(p)p.outerHTML=planbar();const b=document.querySelector('.send');if(b){b.classList.toggle('rdy',!!q);b.disabled=!q}});d.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();if(S.draft.trim())go()}})}
  const sp=$('#split');if(sp)sp.addEventListener('input',e=>{S.split=+e.target.value;render()});
  const vt=$('#vtext');if(vt)vt.addEventListener('input',e=>{S.voice=e.target.value});
@@ -657,7 +720,7 @@ document.addEventListener('click',e=>{
  else if(k==='evidence'){S.ov=true;render()}
  else if(k==='close'){S.ov=false;render()}
  else if(k==='pin'){const p=PINS[+v];$('#pinbox').innerHTML=`<div class="alert" style="border-color:#a8e6f6;background:var(--wash);margin-top:0"><div class="t" style="color:var(--deep)">${p.n}. ${p.t}</div><p class="sm" style="margin-top:4px">${p.d}</p></div>`}
- else if(k==='reset'){clearInterval(timer);S={...S,view:'survey',onboarded:false,sv:1,role:null,goal:null,types:[],clips:0,upl:[0,0,0,0],draft:'',path:null,ops:{trim:1,cap:1,music:1,ratio:1,cover:1},fix:null,step:0,paused:false,failed:null,skipped:{},ver:1,keep:{trim:1,cap:1,music:1,ratio:1,cover:1},voice:null,split:50,saved:false,ov:false};render()}
+ else if(k==='reset'){clearInterval(timer);S={...S,view:'survey',onboarded:false,sv:1,role:null,goal:null,types:[],clips:0,upl:[0,0,0,0],draft:'',path:null,ops:{trim:1,cap:1,music:1,ratio:1,cover:1},fix:null,step:0,paused:false,failed:null,skipped:{},ver:1,keep:{trim:1,cap:1,music:1,ratio:1,cover:1},voice:null,split:50,saved:false,exported:false,exportOpen:false,ov:false};render()}
  else if(k==='home'||k==='nav'){clearInterval(timer);S.view='home';S.ov=false;render()}
  else if(k==='fresh'){clearInterval(timer);S.view='home';S.draft='';render();toast('新建：左側固定入口保留，熟手不必經過 Agent')}
  else if(k==='go'){go()}
@@ -686,6 +749,10 @@ document.addEventListener('click',e=>{
  else if(k==='restorepause'){S.keep.trim=1;S.saved=false;render();toast('已移除開頭停頓 2 秒，總長 18s')}
  else if(k==='ver'){S.ver=+v;S.saved=false;render()}
  else if(k==='save'){S.saved=true;render();toast('已存為獨立副本，原片不變')}
+ else if(k==='editor'){S.view='editor';render()}
+ else if(k==='exportdlg'){S.exportOpen=true;render()}
+ else if(k==='exportcancel'){S.exportOpen=false;render()}
+ else if(k==='doexport'){S.exportOpen=false;S.exported=true;S.view='home';render();toast('已导出 · 首页「最近项目」可见，桌面 App 可继续编辑')}
  else if(k==='vsay'){S.voice=v;render()}
  else if(k==='voice'){const t=$('#vtext');S.voice=t&&t.value.trim()?t.value.trim():'這段太拖，砍到 3 秒';render()}
  else if(k==='vundo'){S.voice=null;render()}

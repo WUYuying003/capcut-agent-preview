@@ -413,7 +413,6 @@ function survey(){
   <div class="prog"><span>${st}/3</span><i><b style="width:${st/3*100}%"></b></i></div>
   <h2>${Q[1]}</h2><p class="sm">您的意見有助於我們為您提供個人化體驗 · ${Q[2]}</p>
   <div class="opts">${Q[0].map((o,i)=>`<button class="opt ${sel(i)?'on':''}" data-do="svpick:${i}"><span class="dot"></span>${o}</button>`).join('')}</div>
-  ${st==3&&S.role!=null?`<div class="why"><img src="${A+f.img[2]}" alt=""><div><b>改版新增：</b>提交后，方案会自动带上你问卷里的默认值。<br>问卷答案不再只存起来，而是变成每次剪辑的起点。</div></div>`:''}
   <div class="ft"><button class="btn ln" data-do="svback" ${st==1?'disabled':''}>上一步</button>
    <button class="btn pri" data-do="svnext" ${can?'':'disabled'}>${st==3?'提交':'下一步'}</button></div>
  </div></div>`}
@@ -615,7 +614,7 @@ function evidence(){
  </div></div>`}
 
 const ANNO={
- survey:['新人问卷','问卷题目沿用 CapCut 原样。改版只加一件事：第 3 步告诉用户「提交后方案会带上默认值」，答案真的被用上。'],
+ survey:['新人问卷','题目沿用 CapCut 原样，弹窗里不加任何改版说明，保持真实感。','答案在提交后生效：方案卡自动带上默认值（时长 / 画幅 / 字幕），灵感区按类型推荐——这些在提交后的页面能看到。'],
  upload:['放入素材','素材在这里进来：点「我有素材」、点输入框 ＋，或只写一句话就发送时都会到这一步。','上传不扣积分；Agent 读完素材才算得出时长、停顿和缺口。'],
  home:['首页','改版只動中央：任務問句取代模型促銷標題；輸入框下加「預演條」，邊打字邊顯示會做的動作和預計消耗；三張處境卡按問卷答案排默認順序。','左側欄、頂欄、熱門功能、靈感保持真實 CapCut 結構，沒有推翻現有框架。'],
  plan:['方案卡','Agent 不直接出片，先給一份可勾選的方案：分鏡順序、5 個動作、時長、消耗、素材數。','對應 Firefly Quick Cut「先設條件再生成初稿」和 Wisecut「執行前顯示預計點數」。'],
